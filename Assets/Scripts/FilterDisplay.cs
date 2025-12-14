@@ -1,9 +1,18 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class FilterDisplay : MonoBehaviour
 {
 	public FilterId filter;
+
+	[SerializeField] TextMeshProUGUI nameDisplay;
+
+	[SerializeField] Transform settingsContainer;
+	[SerializeField] NumberFilterSetting numberSettingPrefab;
+	[SerializeField] BoolFilterSetting boolSettingPrefab;
+	[SerializeField] MatrixFilterSetting matrixSettingPrefab;
+	[SerializeField] BoolMatrixFilterSetting boolMatrixSettingPrefab;
 
 	[SerializeField] Button moveUpButton;
 	[SerializeField] Button moveDownButton;
@@ -15,11 +24,41 @@ public class FilterDisplay : MonoBehaviour
 	public delegate void OnDelete();
 	public event OnDelete onDelete;
 
-	public void SetFilter(FilterId filterId)
+	public void SetFilter(FilterData filterData)
 	{
-		filter = filterId;
+		nameDisplay.text = filterData.displayName;
 
-		// TODO: setup filter name & settings ui
+		foreach (var parameter in filterData.parameters)
+		{
+			FilterSetting setting = null;
+
+			if (parameter.type == FilterData.ParameterType.Number)
+			{
+				NumberFilterSetting numberSetting = Instantiate(numberSettingPrefab, settingsContainer);
+				setting = numberSetting;
+				// TODO: subscribe to callback
+			}
+			else if (parameter.type == FilterData.ParameterType.Bool)
+			{
+				BoolFilterSetting boolSetting = Instantiate(boolSettingPrefab, settingsContainer);
+				setting  = boolSetting;
+				// TODO: subscribe to callback
+			}
+			else if (parameter.type == FilterData.ParameterType.Matrix)
+			{
+				MatrixFilterSetting matrixSetting = Instantiate(matrixSettingPrefab, settingsContainer);
+				setting = matrixSetting;
+				// TODO: subscribe to callback
+			}
+			else if (parameter.type == FilterData.ParameterType.BoolMatrix)
+			{
+				BoolMatrixFilterSetting boolMatrixSetting = Instantiate(boolMatrixSettingPrefab, settingsContainer);
+				setting = boolMatrixSetting;
+				// TODO: subscribe to callback
+			}
+
+			setting.SetParameter(parameter);
+		}
 	}
 
 	public void UpdateMovementButtons()
