@@ -290,6 +290,7 @@ MonoBehaviour:
   isOpenOnStart: 0
   levelEndScreen: {fileID: 0}
   levelSelectMenu: {fileID: 0}
+  levelTitleText: {fileID: 6827435758539788391}
 --- !u!1001 &469884001862131244
 PrefabInstance:
   m_ObjectHideFlags: 0

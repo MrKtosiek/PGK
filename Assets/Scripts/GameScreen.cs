@@ -1,11 +1,14 @@
+using TMPro;
 using UnityEngine;
 
 public class GameScreen : BaseScreen
 {
 	[SerializeField] BaseScreen levelEndScreen;
 	[SerializeField] BaseScreen levelSelectMenu;
+    [SerializeField] TMP_Text levelTitleText;
+    public int CurrentLevel { get; private set; }
 
-	public void EndLevel()
+    public void EndLevel()
 	{
 		SetOpen(false);
 		levelEndScreen.SetOpen(true);
@@ -18,7 +21,15 @@ public class GameScreen : BaseScreen
 
 	public void OpenLevel(int levelId)
 	{
-		SetOpen(true);
-		// TODO: set level data
-	}
+        CurrentLevel = levelId;
+        SetOpen(true);
+        UpdateTitle();
+        Debug.Log("Level: " + levelId);
+        // TODO: set level data
+    }
+
+	private void UpdateTitle()
+	{
+		levelTitleText.text = $"Level {CurrentLevel + 1}";
+    }
 }

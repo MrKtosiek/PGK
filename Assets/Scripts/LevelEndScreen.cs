@@ -12,7 +12,8 @@ public class LevelEndScreen : BaseScreen
 	}
 	public void NextLevel()
 	{
-		SetOpen(false);
-		gameScreen.OpenLevel(0);
+		int nextLevel = gameScreen.CurrentLevel + 1;
+        SetOpen(false);
+		gameScreen.OpenLevel(nextLevel);
 	}
 }

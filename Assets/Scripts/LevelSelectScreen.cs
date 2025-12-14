@@ -9,7 +9,8 @@ public class LevelSelectScreen : BaseScreen
 	{
 		SetOpen(false);
 		gameScreen.OpenLevel(levelId);
-	}
+		Debug.Log("Selected Level: " + levelId);
+    }
 
 	public void GoBack()
 	{
