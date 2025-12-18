@@ -15,5 +15,13 @@ MonoBehaviour:
   displayName: Binaryzacja
   id: 1
   parameters:
-  - displayName: threshold
+  - displayName: "pr\xF3g"
     type: 0
+    defaultNumberValue: 127
+    defaultBoolValue: 0
+    defaultMatrixValue: []
+    defaultBoolMatrixValue: 
+    minNumberValue: 0
+    maxNumberValue: 255
+    numberPrecision: 51
+    displayPrecision: 0

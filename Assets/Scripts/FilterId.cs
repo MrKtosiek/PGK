@@ -4,5 +4,6 @@ public enum FilterId
 	Binarization,
 	Dilation,
 	Erosion,
+	Convolution,
 	Skeletonization,
 }

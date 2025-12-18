@@ -30,36 +30,86 @@ public class FilterDisplay : MonoBehaviour
 
 		foreach (var parameter in filterData.parameters)
 		{
-			FilterSetting setting = null;
-
-			if (parameter.type == FilterData.ParameterType.Number)
-			{
-				NumberFilterSetting numberSetting = Instantiate(numberSettingPrefab, settingsContainer);
-				setting = numberSetting;
-				// TODO: subscribe to callback
-			}
-			else if (parameter.type == FilterData.ParameterType.Bool)
-			{
-				BoolFilterSetting boolSetting = Instantiate(boolSettingPrefab, settingsContainer);
-				setting  = boolSetting;
-				// TODO: subscribe to callback
-			}
-			else if (parameter.type == FilterData.ParameterType.Matrix)
-			{
-				MatrixFilterSetting matrixSetting = Instantiate(matrixSettingPrefab, settingsContainer);
-				setting = matrixSetting;
-				// TODO: subscribe to callback
-			}
-			else if (parameter.type == FilterData.ParameterType.BoolMatrix)
-			{
-				BoolMatrixFilterSetting boolMatrixSetting = Instantiate(boolMatrixSettingPrefab, settingsContainer);
-				setting = boolMatrixSetting;
-				// TODO: subscribe to callback
-			}
+			FilterSetting setting = CreateFilterSetting(parameter);
 
 			setting.SetParameter(parameter);
 		}
 	}
+
+	private FilterSetting CreateFilterSetting(FilterData.FilterParameter parameter)
+	{
+		if (parameter.type == FilterData.ParameterType.Number)
+		{
+			return CreateNumberFilterSetting(parameter);
+		}
+		else if (parameter.type == FilterData.ParameterType.Bool)
+		{
+			return CreateBoolFilterSetting(parameter);
+		}
+		else if (parameter.type == FilterData.ParameterType.Matrix)
+		{
+			return CreateMatrixFilterSetting(parameter);
+		}
+		else if (parameter.type == FilterData.ParameterType.BoolMatrix)
+		{
+			return CreateBoolMatrixFilterSetting(parameter);
+		}
+		return null;
+	}
+
+	private NumberFilterSetting CreateNumberFilterSetting(FilterData.FilterParameter parameter)
+	{
+		NumberFilterSetting numberSetting = Instantiate(numberSettingPrefab, settingsContainer);
+		numberSetting.onValueChanged +=
+			delegate (float value)
+			{
+				Debug.Log(parameter.displayName + " changed to " + value);
+			};
+		return numberSetting;
+	}
+	private BoolFilterSetting CreateBoolFilterSetting(FilterData.FilterParameter parameter)
+	{
+		BoolFilterSetting boolSetting = Instantiate(boolSettingPrefab, settingsContainer);
+		boolSetting.onValueChanged +=
+			delegate (bool value)
+			{
+				Debug.Log(parameter.displayName + " changed to " + value);
+			};
+		return boolSetting;
+	}
+	private MatrixFilterSetting CreateMatrixFilterSetting(FilterData.FilterParameter parameter)
+	{
+		MatrixFilterSetting matrixSetting = Instantiate(matrixSettingPrefab, settingsContainer);
+		matrixSetting.onValueChanged +=
+			delegate (int[] value)
+			{
+				string log = "";
+				for (int i = 0; i < value.Length; i++)
+				{
+					log += value[i];
+					if (i < value.Length - 1)
+						log += ", ";
+				}
+				Debug.Log(parameter.displayName + " changed to " + log);
+			};
+		return matrixSetting;
+	}
+	private BoolMatrixFilterSetting CreateBoolMatrixFilterSetting(FilterData.FilterParameter parameter)
+	{
+		BoolMatrixFilterSetting boolMatrixSetting = Instantiate(boolMatrixSettingPrefab, settingsContainer);
+		boolMatrixSetting.onValueChanged +=
+			delegate (bool[] value)
+			{
+				string log = "";
+				for (int i = 0; i < value.Length; i++)
+				{
+					log += value[i] ? "1" : "0";
+				}
+				Debug.Log(parameter.displayName + " changed to " + log);
+			};
+		return boolMatrixSetting;
+	}
+
 
 	public void UpdateMovementButtons()
 	{

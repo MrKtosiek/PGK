@@ -5,7 +5,7 @@ public class GameScreen : BaseScreen
 {
 	[SerializeField] BaseScreen levelEndScreen;
 	[SerializeField] BaseScreen levelSelectMenu;
-    [SerializeField] TMP_Text levelTitleText;
+    [SerializeField] TextMeshProUGUI levelTitleText;
     public int CurrentLevel { get; private set; }
 
     public void EndLevel()
