@@ -7,42 +7,6 @@ public class FilterData : ScriptableObject
 	public string displayName;
 	public FilterId id;
 
-	public enum ParameterType
-	{
-		Number,
-		Bool,
-		Matrix,
-		BoolMatrix,
-	}
-
-	[System.Serializable]
-	public class FilterParameter
-	{
-		public string displayName;
-		public ParameterType type;
-
-		[Header("Default values")]
-		public float defaultNumberValue;
-		public bool defaultBoolValue;
-		public int[] defaultMatrixValue;
-		public bool[] defaultBoolMatrixValue;
-
-
-		[Header("Number limits")]
-		public float minNumberValue = 0;
-		public float maxNumberValue = 1;
-
-		[Header("Matrix number limits")]
-		public int minMatrixValue = int.MinValue;
-		public int maxMatrixValue = int.MaxValue;
-
-		[Header("Number precision")]
-		[Tooltip("Size of increments")]
-		public float numberPrecision = 0.1f;
-		[Tooltip("Number of digits")]
-		public uint displayPrecision = 1;
-	}
-
 	public FilterParameter[] parameters;
 
 	private void OnValidate()

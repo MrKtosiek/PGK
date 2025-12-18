@@ -11,7 +11,7 @@ public class BoolMatrixFilterSetting : FilterSetting
 	public delegate void OnValueChanged(bool[] values);
 	public event OnValueChanged onValueChanged;
 
-	public override void SetParameter(FilterData.FilterParameter parameter)
+	public override void SetParameter(FilterParameter parameter)
 	{
 		base.SetParameter(parameter);
 

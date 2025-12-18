@@ -19,7 +19,7 @@ public class BoolFilterSetting : FilterSetting
 		onValueChanged?.Invoke(value);
 	}
 
-	public override void SetParameter(FilterData.FilterParameter parameter)
+	public override void SetParameter(FilterParameter parameter)
 	{
 		base.SetParameter(parameter);
 

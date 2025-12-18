@@ -5,7 +5,7 @@ public abstract class FilterSetting : MonoBehaviour
 {
 	[SerializeField] TextMeshProUGUI nameDisplay;
 
-	public virtual void SetParameter(FilterData.FilterParameter parameter)
+	public virtual void SetParameter(FilterParameter parameter)
 	{
 		nameDisplay.text = parameter.displayName;
 	}

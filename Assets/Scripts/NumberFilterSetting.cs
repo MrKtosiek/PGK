@@ -25,7 +25,7 @@ public class NumberFilterSetting : FilterSetting
 		UpdateValueDisplay();
 	}
 
-	public override void SetParameter(FilterData.FilterParameter parameter)
+	public override void SetParameter(FilterParameter parameter)
 	{
 		base.SetParameter(parameter);
 

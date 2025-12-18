@@ -36,28 +36,28 @@ public class FilterDisplay : MonoBehaviour
 		}
 	}
 
-	private FilterSetting CreateFilterSetting(FilterData.FilterParameter parameter)
+	private FilterSetting CreateFilterSetting(FilterParameter parameter)
 	{
-		if (parameter.type == FilterData.ParameterType.Number)
+		if (parameter.type == ParameterType.Number)
 		{
 			return CreateNumberFilterSetting(parameter);
 		}
-		else if (parameter.type == FilterData.ParameterType.Bool)
+		else if (parameter.type == ParameterType.Bool)
 		{
 			return CreateBoolFilterSetting(parameter);
 		}
-		else if (parameter.type == FilterData.ParameterType.Matrix)
+		else if (parameter.type == ParameterType.Matrix)
 		{
 			return CreateMatrixFilterSetting(parameter);
 		}
-		else if (parameter.type == FilterData.ParameterType.BoolMatrix)
+		else if (parameter.type == ParameterType.BoolMatrix)
 		{
 			return CreateBoolMatrixFilterSetting(parameter);
 		}
 		return null;
 	}
 
-	private NumberFilterSetting CreateNumberFilterSetting(FilterData.FilterParameter parameter)
+	private NumberFilterSetting CreateNumberFilterSetting(FilterParameter parameter)
 	{
 		NumberFilterSetting numberSetting = Instantiate(numberSettingPrefab, settingsContainer);
 		numberSetting.onValueChanged +=
@@ -67,7 +67,7 @@ public class FilterDisplay : MonoBehaviour
 			};
 		return numberSetting;
 	}
-	private BoolFilterSetting CreateBoolFilterSetting(FilterData.FilterParameter parameter)
+	private BoolFilterSetting CreateBoolFilterSetting(FilterParameter parameter)
 	{
 		BoolFilterSetting boolSetting = Instantiate(boolSettingPrefab, settingsContainer);
 		boolSetting.onValueChanged +=
@@ -77,7 +77,7 @@ public class FilterDisplay : MonoBehaviour
 			};
 		return boolSetting;
 	}
-	private MatrixFilterSetting CreateMatrixFilterSetting(FilterData.FilterParameter parameter)
+	private MatrixFilterSetting CreateMatrixFilterSetting(FilterParameter parameter)
 	{
 		MatrixFilterSetting matrixSetting = Instantiate(matrixSettingPrefab, settingsContainer);
 		matrixSetting.onValueChanged +=
@@ -94,7 +94,7 @@ public class FilterDisplay : MonoBehaviour
 			};
 		return matrixSetting;
 	}
-	private BoolMatrixFilterSetting CreateBoolMatrixFilterSetting(FilterData.FilterParameter parameter)
+	private BoolMatrixFilterSetting CreateBoolMatrixFilterSetting(FilterParameter parameter)
 	{
 		BoolMatrixFilterSetting boolMatrixSetting = Instantiate(boolMatrixSettingPrefab, settingsContainer);
 		boolMatrixSetting.onValueChanged +=
