@@ -28,6 +28,8 @@ public class FilterDisplay : MonoBehaviour
 	{
 		nameDisplay.text = filterData.displayName;
 
+		filter.id = filterData.id;
+
 		foreach (var parameter in filterData.parameters)
 		{
 			FilterSetting setting = CreateFilterSetting(parameter);

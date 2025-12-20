@@ -4,6 +4,8 @@ using System.Collections.Generic;
 [System.Serializable]
 public class FilterInstance
 {
+	public FilterId id;
+
 	// Binarization
 	public int threshold;
 

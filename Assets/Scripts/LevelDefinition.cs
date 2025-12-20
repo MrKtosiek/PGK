@@ -11,7 +11,5 @@ public class LevelDefinition : ScriptableObject
     public List<FilterData> availableFilters;
 
     [Header("Correct Solution")]
-    [SerializeField] private List<FilterInstance> requiredFilters;
-    public IReadOnlyList<FilterInstance> RequiredFilters => requiredFilters;
-    //public List<FilterInstance> requiredFilters;
+    public List<FilterInstance> requiredFilters;
 }
