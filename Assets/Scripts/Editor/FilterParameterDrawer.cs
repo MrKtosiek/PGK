@@ -9,6 +9,7 @@ public class FilterParameterDrawer : PropertyDrawer
 		EditorGUI.BeginProperty(position, label, property);
 
 		// Get properties
+		SerializedProperty id = property.FindPropertyRelative("id");
 		SerializedProperty displayName = property.FindPropertyRelative("displayName");
 		SerializedProperty type = property.FindPropertyRelative("type");
 
@@ -33,14 +34,18 @@ public class FilterParameterDrawer : PropertyDrawer
 
 		var displayNameRect = new Rect(position.x, position.y, 150, lineHeight);
 		var typeRect = new Rect(position.x + 155, position.y, position.width - 155, lineHeight);
-		var defaultValueRect = new Rect(position.x, position.y + lineOffset, position.width, lineHeight);
+		var idRect = new Rect(position.x, position.y + lineOffset, position.width, lineHeight);
+		var defaultValueRect = new Rect(position.x, position.y + lineOffset * 2, position.width, lineHeight);
 
 		// Draw common fields
 		EditorGUI.PropertyField(displayNameRect, displayName, GUIContent.none);
-		EditorGUI.PropertyField(typeRect, property.FindPropertyRelative("type"), GUIContent.none);
+		EditorGUI.PropertyField(typeRect, type, GUIContent.none);
+		EditorGUI.PropertyField(idRect, id, new GUIContent(id.displayName));
 		
 		var foldoutRect = new Rect(position.x, position.y, position.width, lineHeight);
 		property.isExpanded = EditorGUI.Foldout(foldoutRect, property.isExpanded, GUIContent.none);
+
+		position.y += lineOffset;
 
 		int indent = EditorGUI.indentLevel;
 		EditorGUI.indentLevel++;
@@ -107,16 +112,16 @@ public class FilterParameterDrawer : PropertyDrawer
 		ParameterType type = (ParameterType)property.FindPropertyRelative("type").enumValueIndex;
 		if (type == ParameterType.Number)
 		{
-			return EditorGUIUtility.singleLineHeight * 6.6f;
+			return EditorGUIUtility.singleLineHeight * 7.6f;
 		}
 		else if (type == ParameterType.Bool)
 		{
-			return EditorGUIUtility.singleLineHeight * 2.2f;
+			return EditorGUIUtility.singleLineHeight * 3.2f;
 		}
 		else if (type == ParameterType.Matrix)
 		{
 			SerializedProperty defaultMatrixValue = property.FindPropertyRelative("defaultMatrixValue");
-			float height = 4.5f;
+			float height = 5.5f;
 			if (defaultMatrixValue.isExpanded)
 			{
 				height += 3;
@@ -127,7 +132,7 @@ public class FilterParameterDrawer : PropertyDrawer
 		else if (type == ParameterType.BoolMatrix)
 		{
 			SerializedProperty defaultBoolMatrixValue = property.FindPropertyRelative("defaultBoolMatrixValue");
-			float height = 2.4f;
+			float height = 3.4f;
 			if (defaultBoolMatrixValue.isExpanded)
 			{
 				height += 2.5f;

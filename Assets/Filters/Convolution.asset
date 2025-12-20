@@ -19,15 +19,15 @@ MonoBehaviour:
     type: 2
     defaultNumberValue: 0
     defaultBoolValue: 0
-    defaultMatrixValue: 000000000000000000000000000000000000000000000000000000000000000000000000
+    defaultMatrixValue: 010000000100000001000000010000000100000001000000010000000100000001000000
     defaultBoolMatrixValue: 
     minNumberValue: 0
     maxNumberValue: 1
-    minMatrixValue: -10
-    maxMatrixValue: 10
     numberPrecision: 0.1
     displayPrecision: 1
-  - displayName: test bool
+    minMatrixValue: -10
+    maxMatrixValue: 10
+  - displayName: test bool 2
     type: 1
     defaultNumberValue: 0
     defaultBoolValue: 1
@@ -35,7 +35,7 @@ MonoBehaviour:
     defaultBoolMatrixValue: 
     minNumberValue: 0
     maxNumberValue: 1
-    minMatrixValue: -2147483648
-    maxMatrixValue: 2147483647
     numberPrecision: 0.1
     displayPrecision: 1
+    minMatrixValue: -2147483648
+    maxMatrixValue: 2147483647

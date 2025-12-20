@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class FilterDisplay : MonoBehaviour
 {
-	public FilterId filter;
+	public FilterInstance filter;
 
 	[SerializeField] TextMeshProUGUI nameDisplay;
 
@@ -64,6 +64,19 @@ public class FilterDisplay : MonoBehaviour
 			delegate (float value)
 			{
 				Debug.Log(parameter.displayName + " changed to " + value);
+
+				if (parameter.id == FilterParameterId.Threshold)
+				{
+					filter.threshold = Mathf.RoundToInt(value);
+				}
+				else if (parameter.id == FilterParameterId.AFactor)
+				{
+					filter.aFactor = value;
+				}
+				else if (parameter.id == FilterParameterId.BFactor)
+				{
+					filter.bFactor = value;
+				}
 			};
 		return numberSetting;
 	}
@@ -91,6 +104,11 @@ public class FilterDisplay : MonoBehaviour
 						log += ", ";
 				}
 				Debug.Log(parameter.displayName + " changed to " + log);
+
+				if (parameter.id == FilterParameterId.ConvolutionMask)
+				{
+					filter.convolutionMask = value;
+				}
 			};
 		return matrixSetting;
 	}
@@ -106,6 +124,11 @@ public class FilterDisplay : MonoBehaviour
 					log += value[i] ? "1" : "0";
 				}
 				Debug.Log(parameter.displayName + " changed to " + log);
+
+				if (parameter.id == FilterParameterId.StructuralElement)
+				{
+					filter.structuralElement = value;
+				}
 			};
 		return boolMatrixSetting;
 	}

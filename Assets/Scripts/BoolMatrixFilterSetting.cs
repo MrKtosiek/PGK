@@ -26,6 +26,8 @@ public class BoolMatrixFilterSetting : FilterSetting
 			toggle.onValueChanged.AddListener(ValueChanged);
 			toggles[i] = toggle;
 		}
+
+		ValueChanged(true);
 	}
 
 	private void ValueChanged(bool value)

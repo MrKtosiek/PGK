@@ -29,6 +29,8 @@ public class MatrixFilterSetting : FilterSetting
 			field.onValueChanged += ValueChanged;
 			fields[i] = field;
 		}
+
+		ValueChanged(0);
 	}
 
 	private void ValueChanged(int value)

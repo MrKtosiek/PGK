@@ -3,6 +3,7 @@ using UnityEngine;
 [System.Serializable]
 public class FilterParameter
 {
+	public FilterParameterId id;
 	public string displayName;
 	public ParameterType type;
 

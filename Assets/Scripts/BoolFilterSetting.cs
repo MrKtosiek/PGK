@@ -24,5 +24,7 @@ public class BoolFilterSetting : FilterSetting
 		base.SetParameter(parameter);
 
 		toggle.SetIsOnWithoutNotify(parameter.defaultBoolValue);
+
+		ValueChanged(toggle.isOn);
 	}
 }

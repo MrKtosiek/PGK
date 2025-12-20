@@ -15,13 +15,16 @@ MonoBehaviour:
   displayName: Binaryzacja
   id: 1
   parameters:
-  - displayName: "pr\xF3g"
+  - id: 0
+    displayName: "pr\xF3g"
     type: 0
     defaultNumberValue: 127
     defaultBoolValue: 0
-    defaultMatrixValue: []
-    defaultBoolMatrixValue: 
+    defaultMatrixValue: 000000000000000000000000000000000000000000000000000000000000000000000000
+    defaultBoolMatrixValue: 000000000000000000
     minNumberValue: 0
     maxNumberValue: 255
     numberPrecision: 51
     displayPrecision: 0
+    minMatrixValue: -2147483648
+    maxMatrixValue: 2147483647

@@ -39,6 +39,8 @@ public class NumberFilterSetting : FilterSetting
 		slider.maxValue = parameter.maxNumberValue * multiplier;
 
 		slider.SetValueWithoutNotify(parameter.defaultNumberValue * multiplier);
+
+		ValueChanged(slider.value);
 	}
 
 	private void UpdateValueDisplay()
