@@ -17,7 +17,8 @@ public class FilterData : ScriptableObject
 	[System.Serializable]
 	public struct FilterParameter
 	{
-		public string displayName;
+        public string id;
+        public string displayName;
 		public ParameterType type;
 
 		// TODO: default values, ranges, precision
