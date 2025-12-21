@@ -192,6 +192,8 @@ MonoBehaviour:
   filterContainer: {fileID: 388700145974880399}
   filterDisplayPrefab: {fileID: 4543696544135466179, guid: 2f2dde28673aba243a05a003f135741e, type: 3}
   filterSelectionModal: {fileID: 5517614397585158250}
+  sourceImage: {fileID: 7687283238123175776}
+  targetImage: {fileID: 5544251148624250990}
   filterButtonContainer: {fileID: 2562887354878717236}
   filterButtonPrefab: {fileID: 6019818253131733314, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
   filterData:

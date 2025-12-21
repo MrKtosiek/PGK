@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Binaryzacja
   id: 1
   parameters:
-  - id: 0
+  - id: 101
     displayName: "pr\xF3g"
     type: 0
     defaultNumberValue: 127

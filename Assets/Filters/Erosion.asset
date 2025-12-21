@@ -15,26 +15,13 @@ MonoBehaviour:
   displayName: Erozja
   id: 3
   parameters:
-  - id: 0
+  - id: 401
     displayName: element strukturalny
     type: 3
     defaultNumberValue: 0
     defaultBoolValue: 0
     defaultMatrixValue: 000000000000000000000000000000000000000000000000000000000000000000000000
     defaultBoolMatrixValue: 010101010101010101
-    minNumberValue: 0
-    maxNumberValue: 1
-    numberPrecision: 0.1
-    displayPrecision: 1
-    minMatrixValue: -2147483648
-    maxMatrixValue: 2147483647
-  - id: 0
-    displayName: test bool
-    type: 1
-    defaultNumberValue: 0
-    defaultBoolValue: 1
-    defaultMatrixValue: 
-    defaultBoolMatrixValue: 
     minNumberValue: 0
     maxNumberValue: 1
     numberPrecision: 0.1

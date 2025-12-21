@@ -5,11 +5,13 @@ public class GameScreen : BaseScreen
 {
 	[SerializeField] BaseScreen levelEndScreen;
 	[SerializeField] BaseScreen levelSelectMenu;
-    [SerializeField] TextMeshProUGUI levelTitleText;
-    public int CurrentLevel { get; private set; }
+	[SerializeField] TextMeshProUGUI levelTitleText;
 
-    public void EndLevel()
+	[SerializeField] LevelManager levelManager;
+
+	public void EndLevel()
 	{
+		// TODO: check solution
 		SetOpen(false);
 		levelEndScreen.SetOpen(true);
 	}
@@ -21,15 +23,15 @@ public class GameScreen : BaseScreen
 
 	public void OpenLevel(int levelId)
 	{
-        CurrentLevel = levelId;
-        SetOpen(true);
-        UpdateTitle();
-        Debug.Log("Level: " + levelId);
-        // TODO: set level data
-    }
+		// TODO: make the level manager open the game screen, not the other way?
+		levelManager.LoadLevel(levelId);
+
+		SetOpen(true);
+		UpdateTitle();
+	}
 
 	private void UpdateTitle()
 	{
-		levelTitleText.text = $"Level {CurrentLevel + 1}";
-    }
+		levelTitleText.text = levelManager.Levels[levelManager.CurrentLevel].levelName;
+	}
 }

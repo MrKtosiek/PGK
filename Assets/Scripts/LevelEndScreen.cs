@@ -1,9 +1,22 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LevelEndScreen : BaseScreen
 {
 	[SerializeField] BaseScreen mainMenu;
 	[SerializeField] GameScreen gameScreen;
+
+	[SerializeField] Button nextLevelButton;
+
+	[SerializeField] LevelManager levelManager;
+
+	public override void SetOpen(bool isOpen)
+	{
+		base.SetOpen(isOpen);
+
+		// Hide the next level button for the last level
+		nextLevelButton.gameObject.SetActive(levelManager.CurrentLevel < levelManager.Levels.Length - 1);
+	}
 
 	public void Exit()
 	{
@@ -12,7 +25,7 @@ public class LevelEndScreen : BaseScreen
 	}
 	public void NextLevel()
 	{
-		int nextLevel = gameScreen.CurrentLevel + 1;
+		int nextLevel = levelManager.CurrentLevel + 1;
         SetOpen(false);
 		gameScreen.OpenLevel(nextLevel);
 	}
