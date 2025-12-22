@@ -16,9 +16,9 @@ MonoBehaviour:
   inputTexture: {fileID: 2800000, guid: 1a1844618a8778e4a9923f10f70c6b29, type: 3}
   availableFilters: 00000000010000000300000004000000
   requiredFilters:
-  - id: 1
-    threshold: 153
-    aFactor: 0
-    bFactor: 0
+  - id: 0
+    threshold: 0
+    aFactor: 2
+    bFactor: -1
     convolutionMask: 
     structuralElement: 

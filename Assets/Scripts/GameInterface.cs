@@ -1,5 +1,5 @@
-using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -21,7 +21,7 @@ public class GameInterface : MonoBehaviour
 
 	private Dictionary<FilterId, Button> filterButtons;
 
-	private void Start()
+	public void Initialize()
 	{
 		filterSelectionModal.SetActive(false);
 
@@ -124,7 +124,15 @@ public class GameInterface : MonoBehaviour
 		}
 	}
 
-	public void OnLevelEnded()
+	public List<FilterInstance> GetAppliedFilters()
+	{
+		List<FilterInstance> appliedFilters = filterContainer.GetComponentsInChildren<FilterDisplay>()
+			.Select(fd => fd.filter)
+			.ToList();
+		return appliedFilters;
+	}
+
+	public void ClearLevel()
 	{
 		FilterDisplay[] filters = filterContainer.GetComponentsInChildren<FilterDisplay>();
 		foreach (FilterDisplay filter in filters)

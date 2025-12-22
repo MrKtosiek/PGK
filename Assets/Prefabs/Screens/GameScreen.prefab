@@ -291,9 +291,9 @@ MonoBehaviour:
   levelEndScreen: {fileID: 0}
   levelSelectMenu: {fileID: 0}
   levelTitleText: {fileID: 6827435758539788391}
+  levelManager: {fileID: 0}
   gameInterface: {fileID: 8368098158263849097}
-  levels:
-  - {fileID: 11400000, guid: 57ae8fb0a21c93d4cb0a596a296b99eb, type: 2}
+  incorrectPopup: {fileID: 8202537333415721430}
 --- !u!1001 &469884001862131244
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -500,6 +500,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7705373701900870417, guid: 0ea90377a09c9444bb3c319a734883a3, type: 3}
   m_PrefabInstance: {fileID: 469884001862131244}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8202537333415721430 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8597399436147959802, guid: 0ea90377a09c9444bb3c319a734883a3, type: 3}
+  m_PrefabInstance: {fileID: 469884001862131244}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc802c8f1d05ef4babe70c4f3a00f38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &8368098158263849097 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8260773739089317541, guid: 0ea90377a09c9444bb3c319a734883a3, type: 3}
