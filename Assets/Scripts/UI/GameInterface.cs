@@ -10,6 +10,7 @@ public class GameInterface : MonoBehaviour
 	[SerializeField] FilterDisplay filterDisplayPrefab;
 	[SerializeField] GameObject filterSelectionModal;
 
+	private Texture2D originalTexture;
 	[SerializeField] RawImage sourceImage;
 	[SerializeField] RawImage targetImage;
 
@@ -20,6 +21,8 @@ public class GameInterface : MonoBehaviour
 	private Dictionary<FilterId, FilterData> filters;
 
 	private Dictionary<FilterId, Button> filterButtons;
+
+	[HideInInspector] public bool filtersEnabled = true;
 
 	public void Initialize()
 	{
@@ -67,12 +70,11 @@ public class GameInterface : MonoBehaviour
 			filterButtons[filter].gameObject.SetActive(true);
 		}
 	}
-	public void SetInputTexture(Texture2D texture)
+	public void SetTextures(Texture2D texture, List<FilterInstance> filters)
 	{
+		originalTexture = texture;
 		sourceImage.texture = texture;
-
-		// TODO: apply filters to the target texture
-		targetImage.texture = texture;
+		targetImage.texture = FilterProcessor.ApplyPipeline(texture, filters);
 	}
 
 	public void OpenFilterSelection()
@@ -95,6 +97,7 @@ public class GameInterface : MonoBehaviour
 		filterDisplay.onMoveUp += delegate { MoveFilterUp(filterDisplay); };
 		filterDisplay.onMoveDown += delegate { MoveFilterDown(filterDisplay); };
 		filterDisplay.onDelete += delegate { DeleteFilter(filterDisplay); };
+		filterDisplay.onChange += delegate { OnFiltersChanged(); };
 
 		OnFilterOrderChanged();
 	}
@@ -122,11 +125,31 @@ public class GameInterface : MonoBehaviour
 		{
 			filter.UpdateMovementButtons();
 		}
+
+		OnFiltersChanged();
+	}
+	private void OnFiltersChanged()
+	{
+		if (filtersEnabled)
+		{
+			sourceImage.texture = FilterProcessor.ApplyPipeline(originalTexture, GetAppliedFilters());
+		}
+		else
+		{
+			sourceImage.texture = originalTexture;
+		}
+	}
+
+	public void OnFiltersToggled(bool isOn)
+	{
+		filtersEnabled = isOn;
+		OnFiltersChanged();
 	}
 
 	public List<FilterInstance> GetAppliedFilters()
 	{
 		List<FilterInstance> appliedFilters = filterContainer.GetComponentsInChildren<FilterDisplay>()
+			.Where(filter => filter.filterEnabled)
 			.Select(fd => fd.filter)
 			.ToList();
 		return appliedFilters;

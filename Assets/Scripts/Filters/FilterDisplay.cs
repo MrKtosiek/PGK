@@ -17,12 +17,17 @@ public class FilterDisplay : MonoBehaviour
 	[SerializeField] Button moveUpButton;
 	[SerializeField] Button moveDownButton;
 
+	[HideInInspector] public bool filterEnabled = true;
+
 	public delegate void OnMoveUp();
 	public event OnMoveUp onMoveUp;
 	public delegate void OnMoveDown();
 	public event OnMoveDown onMoveDown;
 	public delegate void OnDelete();
 	public event OnDelete onDelete;
+
+	public delegate void OnChange();
+	public event OnChange onChange;
 
 	public void SetFilter(FilterData filterData)
 	{
@@ -79,6 +84,8 @@ public class FilterDisplay : MonoBehaviour
 				{
 					filter.bFactor = value;
 				}
+
+				onChange?.Invoke();
 			};
 		return numberSetting;
 	}
@@ -89,6 +96,8 @@ public class FilterDisplay : MonoBehaviour
 			delegate (bool value)
 			{
 				Debug.Log(parameter.displayName + " changed to " + value);
+
+				onChange?.Invoke();
 			};
 		return boolSetting;
 	}
@@ -111,6 +120,8 @@ public class FilterDisplay : MonoBehaviour
 				{
 					filter.convolutionMask = value;
 				}
+
+				onChange?.Invoke();
 			};
 		return matrixSetting;
 	}
@@ -131,6 +142,8 @@ public class FilterDisplay : MonoBehaviour
 				{
 					filter.structuralElement = value;
 				}
+
+				onChange?.Invoke();
 			};
 		return boolMatrixSetting;
 	}
@@ -153,5 +166,12 @@ public class FilterDisplay : MonoBehaviour
 	public void OnDeletePressed()
 	{
 		onDelete?.Invoke();
+	}
+
+
+	public void OnFilterToggled(bool isOn)
+	{
+		filterEnabled = isOn;
+		onChange?.Invoke();
 	}
 }

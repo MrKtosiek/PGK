@@ -17,7 +17,7 @@ MonoBehaviour:
   availableFilters: 000000000100000003000000
   requiredFilters:
   - id: 1
-    threshold: 153
+    threshold: 204
     aFactor: 0
     bFactor: 0
     convolutionMask: 
