@@ -211,7 +211,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64765c34bc55d9a42971bb5330d98b72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  filter: 0
+  filter:
+    id: 0
+    threshold: 0
+    aFactor: 0
+    bFactor: 0
+    convolutionMask: 
+    structuralElement: 
   nameDisplay: {fileID: 8878084152190661385}
   settingsContainer: {fileID: 6052570731731253857}
   numberSettingPrefab: {fileID: 9093897843994564946, guid: be2824bc4c45bc7468bde2da6dc3d15c, type: 3}
@@ -220,6 +226,7 @@ MonoBehaviour:
   boolMatrixSettingPrefab: {fileID: 9093897843994564946, guid: dd4a5ef5330173c4e9e3895195857329, type: 3}
   moveUpButton: {fileID: 3975565958274193073}
   moveDownButton: {fileID: 3476256542171952757}
+  filterEnabled: 1
 --- !u!222 &1140709146596099641
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1051,6 +1058,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6052570731731253857}
     m_Modifications:
+    - target: {fileID: 3035046582854789026, guid: 60cad6d2a93f8fd418062a0954f38a12, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3035046582854789026, guid: 60cad6d2a93f8fd418062a0954f38a12, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3035046582854789026, guid: 60cad6d2a93f8fd418062a0954f38a12, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4543696544135466179}
+    - target: {fileID: 3035046582854789026, guid: 60cad6d2a93f8fd418062a0954f38a12, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3035046582854789026, guid: 60cad6d2a93f8fd418062a0954f38a12, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnFilterToggled
+      objectReference: {fileID: 0}
+    - target: {fileID: 3035046582854789026, guid: 60cad6d2a93f8fd418062a0954f38a12, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: FilterDisplay, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3035046582854789026, guid: 60cad6d2a93f8fd418062a0954f38a12, type: 3}
+      propertyPath: onValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3978382203633594133, guid: 60cad6d2a93f8fd418062a0954f38a12, type: 3}
       propertyPath: m_Pivot.x
       value: 0
