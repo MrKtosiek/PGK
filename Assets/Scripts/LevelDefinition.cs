@@ -8,7 +8,7 @@ public class LevelDefinition : ScriptableObject
     public Texture2D inputTexture;
 
     [Header("Available Filters")]
-    public List<FilterData> availableFilters;
+    public List<FilterId> availableFilters;
 
     [Header("Correct Solution")]
     public List<FilterInstance> requiredFilters;

@@ -1,5 +1,5 @@
-using NUnit.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,13 +10,18 @@ public class GameInterface : MonoBehaviour
 	[SerializeField] FilterDisplay filterDisplayPrefab;
 	[SerializeField] GameObject filterSelectionModal;
 
+	[SerializeField] RawImage sourceImage;
+	[SerializeField] RawImage targetImage;
+
 	[SerializeField] Transform filterButtonContainer;
 	[SerializeField] Button filterButtonPrefab;
 
 	[SerializeField] FilterData[] filterData;
 	private Dictionary<FilterId, FilterData> filters;
 
-	private void Start()
+	private Dictionary<FilterId, Button> filterButtons;
+
+	public void Initialize()
 	{
 		filterSelectionModal.SetActive(false);
 
@@ -36,7 +41,8 @@ public class GameInterface : MonoBehaviour
 
 	private void SetupFilterButtons()
 	{
-		foreach (var filter in filterData)
+		filterButtons = new Dictionary<FilterId, Button>();
+		foreach (FilterData filter in filterData)
 		{
 			Button button = Instantiate(filterButtonPrefab, filterButtonContainer);
 			
@@ -44,7 +50,29 @@ public class GameInterface : MonoBehaviour
 
 			TextMeshProUGUI buttonText = button.GetComponentInChildren<TextMeshProUGUI>();
 			buttonText.text = filter.displayName;
+
+			filterButtons.Add(filter.id, button);
 		}
+	}
+
+	public void SetAvailableFilters(List<FilterId> availableFilters)
+	{
+		foreach (Button button in filterButtons.Values)
+		{
+			button.gameObject.SetActive(false);
+		}
+
+		foreach(FilterId filter in availableFilters)
+		{
+			filterButtons[filter].gameObject.SetActive(true);
+		}
+	}
+	public void SetInputTexture(Texture2D texture)
+	{
+		sourceImage.texture = texture;
+
+		// TODO: apply filters to the target texture
+		targetImage.texture = texture;
 	}
 
 	public void OpenFilterSelection()
@@ -96,7 +124,15 @@ public class GameInterface : MonoBehaviour
 		}
 	}
 
-	public void OnLevelEnded()
+	public List<FilterInstance> GetAppliedFilters()
+	{
+		List<FilterInstance> appliedFilters = filterContainer.GetComponentsInChildren<FilterDisplay>()
+			.Select(fd => fd.filter)
+			.ToList();
+		return appliedFilters;
+	}
+
+	public void ClearLevel()
 	{
 		FilterDisplay[] filters = filterContainer.GetComponentsInChildren<FilterDisplay>();
 		foreach (FilterDisplay filter in filters)

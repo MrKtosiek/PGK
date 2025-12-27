@@ -5,12 +5,12 @@ public class BaseScreen : MonoBehaviour
 	[SerializeField] GameObject graphics;
 	[SerializeField] bool isOpenOnStart;
 
-	private void Start()
+	protected virtual void Start()
 	{
 		SetOpen(isOpenOnStart);
 	}
 
-	public void SetOpen(bool isOpen)
+	public virtual void SetOpen(bool isOpen)
 	{
 		graphics.SetActive(isOpen);
 	}

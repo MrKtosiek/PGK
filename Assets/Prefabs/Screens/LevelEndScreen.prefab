@@ -289,6 +289,8 @@ MonoBehaviour:
   isOpenOnStart: 0
   mainMenu: {fileID: 0}
   gameScreen: {fileID: 0}
+  nextLevelButton: {fileID: 147365892089262366}
+  levelManager: {fileID: 0}
 --- !u!1001 &4557682408209793573
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -552,6 +554,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
+--- !u!114 &147365892089262366 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6019818253131733314, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
+  m_PrefabInstance: {fileID: 5873042120237475932}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &5086578383571557966 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}

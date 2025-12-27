@@ -15,7 +15,8 @@ MonoBehaviour:
   displayName: "Przekszta\u0142cenie liniowe"
   id: 0
   parameters:
-  - displayName: a
+  - id: 201
+    displayName: a
     type: 0
     defaultNumberValue: 1
     defaultBoolValue: 0
@@ -27,7 +28,8 @@ MonoBehaviour:
     displayPrecision: 1
     minMatrixValue: -2147483648
     maxMatrixValue: 2147483647
-  - displayName: b
+  - id: 202
+    displayName: b
     type: 0
     defaultNumberValue: 0
     defaultBoolValue: 0
