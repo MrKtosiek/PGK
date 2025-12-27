@@ -1,9 +1,10 @@
 public enum FilterId
 {
-	Linear,
+	Negative, //added
+    Linear,
 	Binarization,
 	Dilation,
 	Erosion,
-	Convolution,
+	Convolution, //to remove?
 	Skeletonization,
 }
