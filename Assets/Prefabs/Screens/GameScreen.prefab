@@ -172,7 +172,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Gameplay
+  m_text: Level title
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -306,6 +306,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7357123303136220831}
     m_Modifications:
+    - target: {fileID: 981683512869072050, guid: 0ea90377a09c9444bb3c319a734883a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 981683512869072050, guid: 0ea90377a09c9444bb3c319a734883a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1593085467640806890, guid: 0ea90377a09c9444bb3c319a734883a3, type: 3}
       propertyPath: m_Name
       value: GameInterface
@@ -323,6 +331,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3128426370446682377, guid: 0ea90377a09c9444bb3c319a734883a3, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137433928429795433, guid: 0ea90377a09c9444bb3c319a734883a3, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4137433928429795433, guid: 0ea90377a09c9444bb3c319a734883a3, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -643,7 +659,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1553521466919577504, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_text
-      value: End level
+      value: "Zatwierd\u017A rozwi\u0105zanie"
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_Pivot.x
@@ -671,11 +687,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 160
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 30
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -777,7 +793,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1553521466919577504, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_text
-      value: Exit
+      value: "Wyjd\u017A"
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_Pivot.x
@@ -805,7 +821,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 160
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_SizeDelta.y
