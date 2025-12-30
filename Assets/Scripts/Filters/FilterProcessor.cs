@@ -1,10 +1,9 @@
 ﻿using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class FilterProcessor
 {
-    public static Texture2D ApplyPipeline(Texture2D input, List<FilterInstance> filters, ImageTypeId imageType)
+    public static Texture2D ApplyPipeline(Texture2D input, List<FilterInstance> filters, ImageTypeId imageType = ImageTypeId.Grayscale)
     {
         Texture2D currentTexture = CloneTexture(input);
 
@@ -60,7 +59,10 @@ public class FilterProcessor
             input.width,
             input.height,
             input.format,
-            false);
+            false)
+        {
+            filterMode = FilterMode.Point
+        };
     }
 
     static Texture2D CloneTexture(Texture2D input)
@@ -69,7 +71,11 @@ public class FilterProcessor
             input.width,
             input.height,
             input.format,
-            false);
+            false)
+        {
+            filterMode = FilterMode.Point
+        };
+
 
         newTexture.SetPixels(input.GetPixels());
         newTexture.Apply();
@@ -112,6 +118,7 @@ public class FilterProcessor
 
         output.SetPixels(dst);
         output.Apply();
+
         return output;
     }
 
