@@ -186,7 +186,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -40}
+  m_AnchoredPosition: {x: 0, y: -140}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1942195316495771804
@@ -244,8 +244,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -302,7 +302,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1553521466919577504, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_text
-      value: Quit
+      value: "Wyjd\u017A"
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_Pivot.x
@@ -330,11 +330,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 160
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 30
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -436,7 +436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1553521466919577504, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_text
-      value: Level select
+      value: "Wyb\xF3r poziomu"
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_Pivot.x
@@ -464,11 +464,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 160
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 30
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 1663539815647278610, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
       propertyPath: m_LocalPosition.x
