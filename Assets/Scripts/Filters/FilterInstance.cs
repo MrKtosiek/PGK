@@ -25,13 +25,18 @@ public class FilterInstance
 
     public bool IsEqual(FilterInstance other)
 	{
-		if (id != other.id)
+        if (id != other.id)
 		{
 			return false;
 		}
 
-		// only compare values used by the selected filter type
-		switch (id)
+        if (matrixSize != other.matrixSize)
+		{
+            return false;
+		}
+
+        // only compare values used by the selected filter type
+        switch (id)
 		{
 			case FilterId.Linear:
 				if (aFactor != other.aFactor)
@@ -56,25 +61,28 @@ public class FilterInstance
 					return false;
 				break;
 			case FilterId.Skeletonization:
-				// TODO: when skeletonization is implemented
-				return false;
+                // Do not need anything to compare
+                break;
             case FilterId.Negative:
-                // TODO: when Negative is implemented
-                return false;
+                // Do not need anything to compare
+                break;
             case FilterId.Median:
-                // TODO: when Median is implemented
-                return false;
+                if(!medianMask.SequenceEqual(other.medianMask))
+					return false;
+				break;
             case FilterId.Opening:
-                // TODO: when Opening is implemented
-                return false;
+                if (!structuralElement.SequenceEqual(other.structuralElement))
+                    return false;
+				break;
             case FilterId.Closing:
-                // TODO: when Closing is implemented
-                return false;
+                if (!structuralElement.SequenceEqual(other.structuralElement))
+                    return false;
+                break;
             case FilterId.HistogramEqualization:
-                // TODO: when HistogramEqualization is implemented
+                // Do not need anything to compare
                 return false;
             case FilterId.HistogramStretching:
-                // TODO: when HistogramStretching is implemented
+                // Do not need anything to compare
                 return false;
         }
 
