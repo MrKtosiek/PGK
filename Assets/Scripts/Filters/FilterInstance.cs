@@ -4,6 +4,7 @@ using System.Linq;
 public class FilterInstance
 {
 	public FilterId id;
+	public int matrixSize;
 
 	// Binarization
 	public int threshold;
@@ -18,7 +19,11 @@ public class FilterInstance
 	// Erosion / Dilation
 	public bool[] structuralElement;
 
-	public bool IsEqual(FilterInstance other)
+    // Median
+    public int[] medianMask;
+
+
+    public bool IsEqual(FilterInstance other)
 	{
 		if (id != other.id)
 		{
@@ -53,7 +58,25 @@ public class FilterInstance
 			case FilterId.Skeletonization:
 				// TODO: when skeletonization is implemented
 				return false;
-		}
+            case FilterId.Negative:
+                // TODO: when Negative is implemented
+                return false;
+            case FilterId.Median:
+                // TODO: when Median is implemented
+                return false;
+            case FilterId.Opening:
+                // TODO: when Opening is implemented
+                return false;
+            case FilterId.Closing:
+                // TODO: when Closing is implemented
+                return false;
+            case FilterId.HistogramEqualization:
+                // TODO: when HistogramEqualization is implemented
+                return false;
+            case FilterId.HistogramStretching:
+                // TODO: when HistogramStretching is implemented
+                return false;
+        }
 
 		return true;
 	}
