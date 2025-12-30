@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -11,7 +12,10 @@ public class GameScreen : BaseScreen
 	[SerializeField] LevelManager levelManager;
 	[SerializeField] GameInterface gameInterface;
 
+	[SerializeField] float endLevelDelay;
+
 	[SerializeField] PopupEffect incorrectPopup;
+	[SerializeField] PopupEffect correctPopup;
 
 	protected override void Start()
 	{
@@ -25,13 +29,20 @@ public class GameScreen : BaseScreen
 	public void EndLevel()
 	{
 		// maybe make this run only after the filters have been applied, to hide the fact that only parameters are being checked
-
+		StartCoroutine(EndLevelProcedure());
+	}
+	private IEnumerator EndLevelProcedure()
+	{
 		LevelDefinition currentLevel = levelManager.Levels[levelManager.CurrentLevel];
 		List<FilterInstance> appliedFilters = gameInterface.GetAppliedFilters();
 		bool solutionCorrect = LevelValidator.ValidateLevelSolution(currentLevel, appliedFilters);
 
 		if (solutionCorrect)
 		{
+			correctPopup.Activate();
+
+			yield return new WaitForSeconds(endLevelDelay);
+
 			SetOpen(false);
 			levelEndScreen.SetOpen(true);
 			gameInterface.ClearLevel();
