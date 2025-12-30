@@ -152,7 +152,7 @@ public class FilterProcessor
         int width = input.width;
         int height = input.height;
 
-        int size = filter.matrixSize;
+        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
         int halfSize = size / 2;
 
         for (int y = 0; y < height; y++)
@@ -199,7 +199,7 @@ public class FilterProcessor
         int width = input.width;
         int height = input.height;
 
-        int size = filter.matrixSize;
+        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
         int halfSize = size / 2;
 
         for (int y = 0; y < height; y++)
@@ -250,7 +250,7 @@ public class FilterProcessor
         int height = input.height;
 
         int[] mask1D = filter.convolutionMask;
-        int size = filter.matrixSize;
+        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
         int halfSize = size / 2;
 
         for (int y = 0; y < height; y++)
@@ -402,7 +402,7 @@ public class FilterProcessor
         int height = input.height;
 
         int[] mask1D = filter.medianMask;
-        int size = filter.matrixSize;
+        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
         int half = size / 2;
 
         List<float> r = new();

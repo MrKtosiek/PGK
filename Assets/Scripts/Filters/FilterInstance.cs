@@ -4,7 +4,6 @@ using System.Linq;
 public class FilterInstance
 {
 	public FilterId id;
-	public int matrixSize;
 
 	// Binarization
 	public int threshold;
@@ -28,11 +27,6 @@ public class FilterInstance
         if (id != other.id)
 		{
 			return false;
-		}
-
-        if (matrixSize != other.matrixSize)
-		{
-            return false;
 		}
 
         // only compare values used by the selected filter type

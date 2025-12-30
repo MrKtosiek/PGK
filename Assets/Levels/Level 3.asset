@@ -14,17 +14,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levelName: Poziom 3
   inputTexture: {fileID: 2800000, guid: b53ce29d638e7214dab799c41a1b3e09, type: 3}
-  availableFilters: 00000000010000000200000003000000
+  imageType: 0
+  availableFilters: 0000000001000000020000000300000003000000
   requiredFilters:
   - id: 3
+    matrixSize: 0
     threshold: 0
     aFactor: 0
     bFactor: 0
     convolutionMask: 
     structuralElement: 010101010101010101
+    medianMask: 
   - id: 2
+    matrixSize: 0
     threshold: 0
     aFactor: 0
     bFactor: 0
     convolutionMask: 
     structuralElement: 010101010101010101
+    medianMask: 
+  - id: 2
+    matrixSize: 0
+    threshold: 0
+    aFactor: 0
+    bFactor: 0
+    convolutionMask: 
+    structuralElement: 010101010101010101
+    medianMask: 
