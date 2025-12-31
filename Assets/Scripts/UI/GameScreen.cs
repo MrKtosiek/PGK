@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -34,7 +35,7 @@ public class GameScreen : BaseScreen
 	private IEnumerator EndLevelProcedure()
 	{
 		LevelDefinition currentLevel = levelManager.Levels[levelManager.CurrentLevel];
-		List<FilterInstance> appliedFilters = gameInterface.GetAppliedFilters();
+		List<FilterInstance> appliedFilters = gameInterface.GetAppliedFilters(includeDisabled: false);
 		bool solutionCorrect = LevelValidator.ValidateLevelSolution(currentLevel, appliedFilters);
 
 		if (solutionCorrect)
@@ -52,6 +53,21 @@ public class GameScreen : BaseScreen
 			incorrectPopup.Activate();
 		}
 	}
+
+	public void ShowHint()
+	{
+		LevelDefinition currentLevel = levelManager.Levels[levelManager.CurrentLevel];
+		List<FilterInstance> appliedFilters = gameInterface.GetAppliedFilters(includeDisabled: false);
+		var solutionFilterStates = LevelValidator.GetSolutionHints(currentLevel, appliedFilters);
+
+		if (solutionFilterStates.Any())
+		{
+			Debug.Log("Filter states: " + solutionFilterStates.Select(s => s.ToString()).Aggregate((s1, s2) => s1 + ", " + s2));
+		}
+
+		gameInterface.SetFilterStates(solutionFilterStates);
+	}
+
 	public void GoBack()
 	{
 		SetOpen(false);

@@ -3,6 +3,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEditor.VersionControl.Asset;
 
 public class GameInterface : MonoBehaviour
 {
@@ -138,6 +139,8 @@ public class GameInterface : MonoBehaviour
 		{
 			sourceImage.texture = originalTexture;
 		}
+
+		ResetFilterStates();
 	}
 
 	public void OnFiltersToggled(bool isOn)
@@ -146,13 +149,39 @@ public class GameInterface : MonoBehaviour
 		OnFiltersChanged();
 	}
 
-	public List<FilterInstance> GetAppliedFilters()
+	public List<FilterInstance> GetAppliedFilters(bool includeDisabled = false)
 	{
 		List<FilterInstance> appliedFilters = filterContainer.GetComponentsInChildren<FilterDisplay>()
-			.Where(filter => filter.filterEnabled)
+			.Where(filter => filter.filterEnabled || includeDisabled)
 			.Select(fd => fd.filter)
 			.ToList();
 		return appliedFilters;
+	}
+
+	private List<FilterDisplay> GetAppliedFilterDisplays(bool includeDisabled = false)
+	{
+		List<FilterDisplay> appliedFilters = filterContainer.GetComponentsInChildren<FilterDisplay>()
+			.Where(filter => filter.filterEnabled || includeDisabled)
+			.ToList();
+		return appliedFilters;
+	}
+
+	public void SetFilterStates(List<SolutionFilterState> states)
+	{
+		List<FilterDisplay> appliedFilters = GetAppliedFilterDisplays(includeDisabled: false);
+
+		for (int i = 0; i < appliedFilters.Count; i++)
+		{
+			appliedFilters[i].SetFilterState(states[i]);
+		}
+	}
+	public void ResetFilterStates()
+	{
+		List<FilterDisplay> appliedFilters = GetAppliedFilterDisplays(includeDisabled: true);
+		for (int i = 0; i < appliedFilters.Count; i++)
+		{
+			appliedFilters[i].SetFilterState(SolutionFilterState.None);
+		}
 	}
 
 	public void ClearLevel()
