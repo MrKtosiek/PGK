@@ -24,7 +24,7 @@ public class LevelManager : MonoBehaviour
 
 		LevelDefinition level = Levels[levelId];
 		gameInterface.SetAvailableFilters(level.availableFilters);
-		gameInterface.SetTextures(level.inputTexture, level.requiredFilters);
+		gameInterface.SetTextures(level.inputTexture, level.requiredFilters, level.imageType);
 	}
 
 	private void CheckForImpossibleLevels()

@@ -12,4 +12,7 @@ public enum FilterParameterId
 	
 	// Erosion / Dilation
 	StructuralElement = 401,
+
+	// Median
+	MedianMask = 501,
 }

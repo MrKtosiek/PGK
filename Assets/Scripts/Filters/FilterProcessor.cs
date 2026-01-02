@@ -1,15 +1,15 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
+
 public class FilterProcessor
 {
-    public static Texture2D ApplyPipeline(Texture2D input, List<FilterInstance> filters)
+    public static Texture2D ApplyPipeline(Texture2D input, List<FilterInstance> filters, ImageTypeId imageType = ImageTypeId.Grayscale)
     {
         Texture2D currentTexture = CloneTexture(input);
 
         foreach (FilterInstance filter in filters)
         {
-            //currentTexture = ApplyFilter(currentTexture, filter);
-            Texture2D next = ApplyFilter(currentTexture, filter);
+            Texture2D next = ApplyFilter(currentTexture, filter, imageType);
             Object.Destroy(currentTexture);
             currentTexture = next;
         }
@@ -17,7 +17,7 @@ public class FilterProcessor
         return currentTexture;
     }
 
-    public static Texture2D ApplyFilter(Texture2D input, FilterInstance filter)
+    public static Texture2D ApplyFilter(Texture2D input, FilterInstance filter, ImageTypeId imageType)
     {
         switch (filter.id)
         {
@@ -27,15 +27,25 @@ public class FilterProcessor
                 return ApplyLinearFilter(input, filter.aFactor, filter.bFactor);
             case FilterId.Binarization:
                 return ApplyBinarization(input, filter.threshold);
-                //return ApplyBinarization(input, filter);
             case FilterId.Dilation:
-                return ApplyDilation(input, filter.structuralElement);
+                return ApplyDilation(input, filter);
             case FilterId.Erosion:
-                return ApplyErosion(input, filter.structuralElement);
+                return ApplyErosion(input, filter);
             case FilterId.Convolution:
-                return ApplyConvolution(input, filter);
+                return ApplyConvolution(input, filter, imageType);
             case FilterId.Skeletonization:
                 return ApplySkeletonization(input);
+            case FilterId.Median:
+                return ApplyMedian(input, filter);
+            case FilterId.Opening:
+                return ApplyOpening(input, filter);
+            case FilterId.Closing:
+                return ApplyClosing(input, filter);
+            case FilterId.HistogramEqualization:
+                //return ApplyHistogramEqualization(input);
+                return ApplyHistogramEqualization(input, imageType);
+            case FilterId.HistogramStretching:
+                return ApplyHistogramStretching(input, imageType);
             default:
                 Debug.LogError("Unknown filter type " + filter.id);
                 return input;
@@ -43,24 +53,31 @@ public class FilterProcessor
     }
 
     //HELPERS
-    static Texture2D CreateOutput(Texture2D src)
+    static Texture2D CreateOutput(Texture2D input)
     {
         return new Texture2D(
-            src.width,
-            src.height,
-            src.format,
-            false);
+            input.width,
+            input.height,
+            input.format,
+            false)
+        {
+            filterMode = FilterMode.Point
+        };
     }
 
-    static Texture2D CloneTexture(Texture2D src)
+    static Texture2D CloneTexture(Texture2D input)
     {
         Texture2D newTexture = new Texture2D(
-            src.width,
-            src.height,
-            src.format,
-            false);
+            input.width,
+            input.height,
+            input.format,
+            false)
+        {
+            filterMode = FilterMode.Point
+        };
 
-        newTexture.SetPixels(src.GetPixels());
+
+        newTexture.SetPixels(input.GetPixels());
         newTexture.Apply();
         return newTexture;
     }
@@ -73,9 +90,9 @@ public class FilterProcessor
         Color[] src = output.GetPixels();
         Color[] dst = new Color[src.Length];
 
-        for (int i=0; i<src.Length; i++)
+        for (int i = 0; i < src.Length; i++)
         {
-            dst[i] = new Color(1f - src[i].r, 1f - src[i].g, 1f - src[i].b, 1f); 
+            dst[i] = new Color(1f - src[i].r, 1f - src[i].g, 1f - src[i].b, 1f);
         }
 
         output.SetPixels(dst);
@@ -83,14 +100,14 @@ public class FilterProcessor
         return output;
     }
 
-    static Texture2D ApplyBinarization(Texture2D input, int treshold)
+    static Texture2D ApplyBinarization(Texture2D input, int threshold)
     {
         Texture2D output = CreateOutput(input);
 
         Color[] src = input.GetPixels();
         Color[] dst = new Color[src.Length];
 
-        float thresholdNorm = treshold / 255f;
+        float thresholdNorm = threshold / 255f;
 
         //method = none
         for (int i = 0; i < src.Length; i++)
@@ -101,6 +118,7 @@ public class FilterProcessor
 
         output.SetPixels(dst);
         output.Apply();
+
         return output;
     }
 
@@ -124,7 +142,7 @@ public class FilterProcessor
         return output;
     }
 
-    static Texture2D ApplyDilation(Texture2D input, bool[] structuralElement)
+    static Texture2D ApplyDilation(Texture2D input, FilterInstance filter)
     {
         Texture2D output = CreateOutput(input);
 
@@ -134,7 +152,7 @@ public class FilterProcessor
         int width = input.width;
         int height = input.height;
 
-        int size = 3; //matrix size to change
+        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
         int halfSize = size / 2;
 
         for (int y = 0; y < height; y++)
@@ -153,7 +171,7 @@ public class FilterProcessor
                         int maskIndex = (j + halfSize) * size + (i + halfSize);
 
                         if (xi >= 0 && xi < width && yj >= 0 && yj < height &&
-                            structuralElement[maskIndex])
+                            filter.structuralElement[maskIndex])
                         {
                             float value = src[yj * width + xi].grayscale;
                             if (value > maxValue)
@@ -171,7 +189,7 @@ public class FilterProcessor
         return output;
     }
 
-    static Texture2D ApplyErosion(Texture2D input, bool[] structuralElement)
+    static Texture2D ApplyErosion(Texture2D input, FilterInstance filter)
     {
         Texture2D output = CreateOutput(input);
 
@@ -181,7 +199,7 @@ public class FilterProcessor
         int width = input.width;
         int height = input.height;
 
-        int size = 3; //same as dilation
+        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
         int halfSize = size / 2;
 
         for (int y = 0; y < height; y++)
@@ -201,7 +219,7 @@ public class FilterProcessor
                         int maskIndex = (j + halfSize) * size + (i + halfSize);
 
                         if (xi >= 0 && xi < width && yj >= 0 && yj < height &&
-                            structuralElement[maskIndex])
+                            filter.structuralElement[maskIndex])
                         {
                             float value = src[yj * width + xi].grayscale;
                             if (value < minValue)
@@ -221,23 +239,27 @@ public class FilterProcessor
         return output;
     }
 
-    static Texture2D ApplyConvolution(Texture2D input, FilterInstance filter)
+    static Texture2D ApplyConvolution(Texture2D input, FilterInstance filter, ImageTypeId type)
     {
         Texture2D output = CreateOutput(input);
+
         Color[] src = input.GetPixels();
         Color[] dst = new Color[src.Length];
+
         int width = input.width;
         int height = input.height;
 
         int[] mask1D = filter.convolutionMask;
-        int size = Mathf.RoundToInt(Mathf.Sqrt(mask1D.Length));
+        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
         int halfSize = size / 2;
 
         for (int y = 0; y < height; y++)
         {
             for (int x = 0; x < width; x++)
             {
-                float sum = 0f;
+                float sumR = 0f;
+                float sumG = 0f;
+                float sumB = 0f;
                 int weightSum = 0;
 
                 for (int j = -halfSize; j <= halfSize; j++)
@@ -252,17 +274,41 @@ public class FilterProcessor
                             int maskIndex = (j + halfSize) * size + (i + halfSize);
                             int weight = mask1D[maskIndex];
 
-                            sum += src[yj * width + xi].grayscale * weight;
+                            Color p = src[yj * width + xi];
+
+                            if (type == ImageTypeId.Grayscale)
+                            {
+                                float g = p.grayscale;
+                                sumR += g * weight;
+                            }
+                            else // COLOR
+                            {
+                                sumR += p.r * weight;
+                                sumG += p.g * weight;
+                                sumB += p.b * weight;
+                            }
+
                             weightSum += Mathf.Abs(weight);
                         }
                     }
                 }
 
-                if (weightSum > 0)
-                    sum /= weightSum;
+                if (weightSum == 0)
+                    weightSum = 1;
 
-                sum = Mathf.Clamp01(sum);
-                dst[y * width + x] = new Color(sum, sum, sum, 1f);
+                if (type == ImageTypeId.Grayscale)
+                {
+                    float v = Mathf.Clamp01(sumR / weightSum);
+                    dst[y * width + x] = new Color(v, v, v, 1f);
+                }
+                else // COLOR
+                {
+                    float r = Mathf.Clamp01(sumR / weightSum);
+                    float g = Mathf.Clamp01(sumG / weightSum);
+                    float b = Mathf.Clamp01(sumB / weightSum);
+
+                    dst[y * width + x] = new Color(r, g, b, 1f);
+                }
             }
         }
 
@@ -338,6 +384,255 @@ public class FilterProcessor
             }
 
             dst = next;
+        }
+
+        output.SetPixels(dst);
+        output.Apply();
+        return output;
+    }
+
+    static Texture2D ApplyMedian(Texture2D input, FilterInstance filter)
+    {
+        Texture2D output = CreateOutput(input);
+
+        Color[] src = input.GetPixels();
+        Color[] dst = new Color[src.Length];
+
+        int width = input.width;
+        int height = input.height;
+
+        int[] mask1D = filter.medianMask;
+        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
+        int half = size / 2;
+
+        List<float> r = new();
+        List<float> g = new();
+        List<float> b = new();
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                r.Clear();
+                g.Clear();
+                b.Clear();
+
+                for (int j = -half; j <= half; j++)
+                {
+                    for (int i = -half; i <= half; i++)
+                    {
+                        int xi = x + i;
+                        int yj = y + j;
+
+                        if (xi >= 0 && xi < width && yj >= 0 && yj < height)
+                        {
+                            Color p = src[yj * width + xi];
+                            r.Add(p.r);
+                            g.Add(p.g);
+                            b.Add(p.b);
+                        }
+                    }
+                }
+
+                r.Sort();
+                g.Sort();
+                b.Sort();
+
+                int mid = r.Count / 2;
+                dst[y * width + x] = new Color(r[mid], g[mid], b[mid], 1f);
+            }
+        }
+
+        output.SetPixels(dst);
+        output.Apply();
+        return output;
+    }
+
+    static Texture2D ApplyOpening(Texture2D input, FilterInstance filter)
+    {
+        Texture2D eroded = ApplyErosion(input, filter);
+        Texture2D opened = ApplyDilation(eroded, filter);
+        Object.Destroy(eroded);
+        return opened;
+    }
+
+    static Texture2D ApplyClosing(Texture2D input, FilterInstance filter)
+    {
+        Texture2D dilated = ApplyDilation(input, filter);
+        Texture2D closed = ApplyErosion(dilated, filter);
+        Object.Destroy(dilated);
+        return closed;
+    }
+
+    static Texture2D ApplyHistogramEqualization(Texture2D input) //greyscale
+    {
+        int width = input.width;
+        int height = input.height;
+
+        Texture2D output = CreateOutput(input);
+
+        Color[] src = input.GetPixels();
+        Color[] dst = new Color[src.Length];
+
+        int[] histogram = new int[256];
+
+        for (int i = 0; i < src.Length; i++)
+        {
+            int value = Mathf.RoundToInt(src[i].r * 255f);
+            histogram[value]++;
+        }
+
+        int[] cdf = new int[256];
+        cdf[0] = histogram[0];
+        for (int i = 1; i < 256; i++)
+            cdf[i] = cdf[i - 1] + histogram[i];
+
+        int pixelCount = width * height;
+
+        float[] lut = new float[256];
+        for (int i = 0; i < 256; i++)
+            lut[i] = (cdf[i] * 255f) / pixelCount / 255f;
+
+        for (int i = 0; i < src.Length; i++)
+        {
+            int oldVal = Mathf.RoundToInt(src[i].r * 255f);
+            float newVal = Mathf.Clamp01(lut[oldVal]);
+            dst[i] = new Color(newVal, newVal, newVal, 1f);
+        }
+
+        output.SetPixels(dst);
+        output.Apply();
+        return output;
+    }
+
+    static Texture2D ApplyHistogramEqualization(Texture2D input, ImageTypeId type)
+    {
+        Texture2D output = CreateOutput(input);
+        Color[] src = input.GetPixels();
+        Color[] dst = new Color[src.Length];
+
+        int pixelCount = src.Length;
+
+        if (type == ImageTypeId.Grayscale)
+        {
+            int[] hist = new int[256];
+
+            foreach (var p in src)
+                hist[Mathf.RoundToInt(p.grayscale * 255)]++;
+
+            int[] cdf = new int[256];
+            cdf[0] = hist[0];
+            for (int i = 1; i < 256; i++)
+                cdf[i] = cdf[i - 1] + hist[i];
+
+            for (int i = 0; i < src.Length; i++)
+            {
+                int g = Mathf.RoundToInt(src[i].grayscale * 255);
+                float v = cdf[g] / (float)pixelCount;
+                dst[i] = new Color(v, v, v, 1f);
+            }
+        }
+        else if(type == ImageTypeId.Color)
+        {
+            float[][] channels = new float[3][]
+            {
+            new float[pixelCount],
+            new float[pixelCount],
+            new float[pixelCount]
+            };
+
+            for (int i = 0; i < pixelCount; i++)
+            {
+                channels[0][i] = src[i].r;
+                channels[1][i] = src[i].g;
+                channels[2][i] = src[i].b;
+            }
+
+            for (int c = 0; c < 3; c++)
+            {
+                int[] hist = new int[256];
+                int[] cdf = new int[256];
+
+                for (int i = 0; i < pixelCount; i++)
+                    hist[Mathf.RoundToInt(channels[c][i] * 255)]++;
+
+                cdf[0] = hist[0];
+                for (int i = 1; i < 256; i++)
+                    cdf[i] = cdf[i - 1] + hist[i];
+
+                for (int i = 0; i < pixelCount; i++)
+                    channels[c][i] = cdf[Mathf.RoundToInt(channels[c][i] * 255)] / (float)pixelCount;
+            }
+
+            for (int i = 0; i < pixelCount; i++)
+                dst[i] = new Color(channels[0][i], channels[1][i], channels[2][i], 1f);
+        }
+
+        output.SetPixels(dst);
+        output.Apply();
+        return output;
+    }
+
+    static Texture2D ApplyHistogramStretching(Texture2D input, ImageTypeId type)
+    {
+        Texture2D output = CreateOutput(input);
+        Color[] src = input.GetPixels();
+        Color[] dst = new Color[src.Length];
+
+        if (type == ImageTypeId.Grayscale)
+        {
+            float min = 1f;
+            float max = 0f;
+
+            foreach (var p in src)
+            {
+                float g = p.grayscale;
+                if (g < min) min = g;
+                if (g > max) max = g;
+            }
+
+            float range = Mathf.Max(max - min, 0.0001f);
+
+            for (int i = 0; i < src.Length; i++)
+            {
+                float g = (src[i].grayscale - min) / range;
+                g = Mathf.Clamp01(g);
+                dst[i] = new Color(g, g, g, 1f);
+            }
+        }
+        else if(type == ImageTypeId.Color)
+        {
+            float minR = 1f, maxR = 0f;
+            float minG = 1f, maxG = 0f;
+            float minB = 1f, maxB = 0f;
+
+            foreach (var p in src)
+            {
+                minR = Mathf.Min(minR, p.r);
+                maxR = Mathf.Max(maxR, p.r);
+                minG = Mathf.Min(minG, p.g);
+                maxG = Mathf.Max(maxG, p.g);
+                minB = Mathf.Min(minB, p.b);
+                maxB = Mathf.Max(maxB, p.b);
+            }
+
+            float rRange = Mathf.Max(maxR - minR, 0.0001f);
+            float gRange = Mathf.Max(maxG - minG, 0.0001f);
+            float bRange = Mathf.Max(maxB - minB, 0.0001f);
+
+            for (int i = 0; i < src.Length; i++)
+            {
+                float r = (src[i].r - minR) / rRange;
+                float g = (src[i].g - minG) / gRange;
+                float b = (src[i].b - minB) / bRange;
+
+                dst[i] = new Color(
+                    Mathf.Clamp01(r),
+                    Mathf.Clamp01(g),
+                    Mathf.Clamp01(b),
+                    1f
+                );
+            }
         }
 
         output.SetPixels(dst);

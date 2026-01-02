@@ -18,15 +18,19 @@ public class FilterInstance
 	// Erosion / Dilation
 	public bool[] structuralElement;
 
-	public bool IsEqual(FilterInstance other)
+    // Median
+    public int[] medianMask;
+
+
+    public bool IsEqual(FilterInstance other)
 	{
-		if (id != other.id)
+        if (id != other.id)
 		{
 			return false;
 		}
 
-		// only compare values used by the selected filter type
-		switch (id)
+        // only compare values used by the selected filter type
+        switch (id)
 		{
 			case FilterId.Linear:
 				if (aFactor != other.aFactor)
@@ -51,9 +55,30 @@ public class FilterInstance
 					return false;
 				break;
 			case FilterId.Skeletonization:
-				// TODO: when skeletonization is implemented
-				return false;
-		}
+                // Do not need anything to compare
+                break;
+            case FilterId.Negative:
+                // Do not need anything to compare
+                break;
+            case FilterId.Median:
+                if(!medianMask.SequenceEqual(other.medianMask))
+					return false;
+				break;
+            case FilterId.Opening:
+                if (!structuralElement.SequenceEqual(other.structuralElement))
+                    return false;
+				break;
+            case FilterId.Closing:
+                if (!structuralElement.SequenceEqual(other.structuralElement))
+                    return false;
+                break;
+            case FilterId.HistogramEqualization:
+                // Do not need anything to compare
+                return false;
+            case FilterId.HistogramStretching:
+                // Do not need anything to compare
+                return false;
+        }
 
 		return true;
 	}

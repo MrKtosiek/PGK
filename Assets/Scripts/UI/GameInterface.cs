@@ -14,8 +14,9 @@ public class GameInterface : MonoBehaviour
 	private Texture2D originalTexture;
 	[SerializeField] RawImage sourceImage;
 	[SerializeField] RawImage targetImage;
+	[SerializeField] ImageTypeId imageType;
 
-	[SerializeField] Transform filterButtonContainer;
+    [SerializeField] Transform filterButtonContainer;
 	[SerializeField] Button filterButtonPrefab;
 
 	[SerializeField] FilterData[] filterData;
@@ -71,11 +72,12 @@ public class GameInterface : MonoBehaviour
 			filterButtons[filter].gameObject.SetActive(true);
 		}
 	}
-	public void SetTextures(Texture2D texture, List<FilterInstance> filters)
+	public void SetTextures(Texture2D texture, List<FilterInstance> filters, ImageTypeId imageType)
 	{
 		originalTexture = texture;
 		sourceImage.texture = texture;
-		targetImage.texture = FilterProcessor.ApplyPipeline(texture, filters);
+        this.imageType = imageType;
+        targetImage.texture = FilterProcessor.ApplyPipeline(texture, filters, imageType);
 	}
 
 	public void OpenFilterSelection()
@@ -133,7 +135,7 @@ public class GameInterface : MonoBehaviour
 	{
 		if (filtersEnabled)
 		{
-			sourceImage.texture = FilterProcessor.ApplyPipeline(originalTexture, GetAppliedFilters());
+			sourceImage.texture = FilterProcessor.ApplyPipeline(originalTexture, GetAppliedFilters(), imageType);
 		}
 		else
 		{

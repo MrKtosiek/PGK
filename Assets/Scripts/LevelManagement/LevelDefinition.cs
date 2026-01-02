@@ -6,6 +6,7 @@ public class LevelDefinition : ScriptableObject
 {
     public string levelName;
     public Texture2D inputTexture;
+    public ImageTypeId imageType;  
 
     [Header("Available Filters")]
     public List<FilterId> availableFilters;

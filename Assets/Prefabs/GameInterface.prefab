@@ -194,6 +194,7 @@ MonoBehaviour:
   filterSelectionModal: {fileID: 5517614397585158250}
   sourceImage: {fileID: 7687283238123175776}
   targetImage: {fileID: 5544251148624250990}
+  imageType: 0
   filterButtonContainer: {fileID: 2562887354878717236}
   filterButtonPrefab: {fileID: 6019818253131733314, guid: 037f702400433db44bec3b828cf48f6b, type: 3}
   filterData:
@@ -202,6 +203,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 52c7ecffa0dd34a4f8efa479d12352a1, type: 2}
   - {fileID: 11400000, guid: 217a79bd6b11d744f8e53f22e9a46ae1, type: 2}
   - {fileID: 11400000, guid: 6cf87836ae9900844ad6ece70993044e, type: 2}
+  - {fileID: 11400000, guid: 4c2efbd0835a65244a5b2dfd4f8b8b2a, type: 2}
   filtersEnabled: 1
 --- !u!114 &4185115484602390174
 MonoBehaviour:
