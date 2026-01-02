@@ -15,10 +15,9 @@ MonoBehaviour:
   levelName: Poziom 4
   inputTexture: {fileID: 2800000, guid: e1cbfbacffc686e48ae251f39abad347, type: 3}
   imageType: 0
-  availableFilters: 0400000007000000
+  availableFilters: 04000000
   requiredFilters:
   - id: 4
-    matrixSize: 0
     threshold: 0
     aFactor: 0
     bFactor: 0
