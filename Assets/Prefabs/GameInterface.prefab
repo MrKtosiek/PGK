@@ -464,7 +464,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5150747401824993131
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1187,11 +1187,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6497881723186043578, guid: f23de5696e10f3940b0446ec704c389a, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6497881723186043578, guid: f23de5696e10f3940b0446ec704c389a, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6497881723186043578, guid: f23de5696e10f3940b0446ec704c389a, type: 3}
       propertyPath: m_AnchorMin.y
@@ -1199,11 +1199,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7987592673674268257, guid: f23de5696e10f3940b0446ec704c389a, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 0.99999976
       objectReference: {fileID: 0}
     - target: {fileID: 7987592673674268257, guid: f23de5696e10f3940b0446ec704c389a, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7987592673674268257, guid: f23de5696e10f3940b0446ec704c389a, type: 3}
       propertyPath: m_AnchorMin.x

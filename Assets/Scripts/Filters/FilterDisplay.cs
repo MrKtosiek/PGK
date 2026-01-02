@@ -7,6 +7,13 @@ public class FilterDisplay : MonoBehaviour
 	public FilterInstance filter;
 
 	[SerializeField] TextMeshProUGUI nameDisplay;
+	[SerializeField] Image headerBackground;
+
+	[SerializeField] Color baseHeaderColor;
+	[SerializeField] Color correctHeaderColor;
+	[SerializeField] Color unnecessaryHeaderColor;
+	[SerializeField] Color wrongOrderHeaderColor;
+	[SerializeField] Color wrongParamsHeaderColor;
 
 	[SerializeField] Transform settingsContainer;
 	[SerializeField] NumberFilterSetting numberSettingPrefab;
@@ -173,5 +180,30 @@ public class FilterDisplay : MonoBehaviour
 	{
 		filterEnabled = isOn;
 		onChange?.Invoke();
+	}
+
+
+	public void SetFilterState(SolutionFilterState state)
+	{
+		switch (state)
+		{
+			case SolutionFilterState.None:
+				headerBackground.color = baseHeaderColor;
+				break;
+			case SolutionFilterState.Correct:
+				headerBackground.color = correctHeaderColor;
+				break;
+			case SolutionFilterState.Unnecessary:
+				headerBackground.color = unnecessaryHeaderColor;
+				break;
+			case SolutionFilterState.WrongOrder:
+				headerBackground.color = wrongOrderHeaderColor;
+				break;
+			case SolutionFilterState.WrongParams:
+				headerBackground.color = wrongParamsHeaderColor;
+				break;
+			default:
+				break;
+		}
 	}
 }
