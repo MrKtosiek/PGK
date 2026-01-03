@@ -3,7 +3,6 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEditor.VersionControl.Asset;
 
 public class GameInterface : MonoBehaviour
 {
