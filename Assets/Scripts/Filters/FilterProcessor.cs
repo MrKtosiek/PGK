@@ -250,7 +250,7 @@ public class FilterProcessor
         int height = input.height;
 
         int[] mask1D = filter.convolutionMask;
-        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
+        int size = (int)Mathf.Sqrt(filter.convolutionMask.Length);
         int halfSize = size / 2;
 
         for (int y = 0; y < height; y++)
