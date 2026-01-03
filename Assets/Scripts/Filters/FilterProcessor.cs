@@ -518,7 +518,7 @@ public class FilterProcessor
             int[] hist = new int[256];
 
             foreach (var p in src)
-                hist[Mathf.RoundToInt(p.grayscale * 255)]++;
+                hist[Mathf.FloorToInt(p.grayscale * 255)]++;
 
             int[] cdf = new int[256];
             cdf[0] = hist[0];
@@ -534,39 +534,31 @@ public class FilterProcessor
         }
         else if(type == ImageTypeId.Color)
         {
-            float[][] channels = new float[3][]
-            {
-            new float[pixelCount],
-            new float[pixelCount],
-            new float[pixelCount]
-            };
+			// first convert the pixel to HSV, then only equalize the V channel
+			// this way it only affects brightness/contrast
+			// equalizing each RGB channel separately can distort colors
 
-            for (int i = 0; i < pixelCount; i++)
-            {
-                channels[0][i] = src[i].r;
-                channels[1][i] = src[i].g;
-                channels[2][i] = src[i].b;
-            }
+			int[] hist = new int[256];
 
-            for (int c = 0; c < 3; c++)
-            {
-                int[] hist = new int[256];
-                int[] cdf = new int[256];
+			foreach (var p in src)
+			{
+				Color.RGBToHSV(p, out _, out _, out float value);
+				hist[Mathf.FloorToInt(value * 255)]++;
+			}
 
-                for (int i = 0; i < pixelCount; i++)
-                    hist[Mathf.RoundToInt(channels[c][i] * 255)]++;
+			int[] cdf = new int[256];
+			cdf[0] = hist[0];
+			for (int i = 1; i < 256; i++)
+				cdf[i] = cdf[i - 1] + hist[i];
 
-                cdf[0] = hist[0];
-                for (int i = 1; i < 256; i++)
-                    cdf[i] = cdf[i - 1] + hist[i];
-
-                for (int i = 0; i < pixelCount; i++)
-                    channels[c][i] = cdf[Mathf.RoundToInt(channels[c][i] * 255)] / (float)pixelCount;
-            }
-
-            for (int i = 0; i < pixelCount; i++)
-                dst[i] = new Color(channels[0][i], channels[1][i], channels[2][i], 1f);
-        }
+			for (int i = 0; i < src.Length; i++)
+			{
+				Color.RGBToHSV(src[i], out float hue, out float saturation, out float value);
+				int g = Mathf.RoundToInt(value * 255);
+				float v = cdf[g] / (float)pixelCount;
+				dst[i] = Color.HSVToRGB(hue, saturation, v);
+			}
+		}
 
         output.SetPixels(dst);
         output.Apply();
@@ -601,39 +593,32 @@ public class FilterProcessor
             }
         }
         else if(type == ImageTypeId.Color)
-        {
-            float minR = 1f, maxR = 0f;
-            float minG = 1f, maxG = 0f;
-            float minB = 1f, maxB = 0f;
+		{
+			// same as equalization
+			// first convert the pixel to HSV, then only stretch the V channel
+			// this way it only affects brightness/contrast
+			// stretching each RGB channel separately can distort colors
 
-            foreach (var p in src)
-            {
-                minR = Mathf.Min(minR, p.r);
-                maxR = Mathf.Max(maxR, p.r);
-                minG = Mathf.Min(minG, p.g);
-                maxG = Mathf.Max(maxG, p.g);
-                minB = Mathf.Min(minB, p.b);
-                maxB = Mathf.Max(maxB, p.b);
-            }
+			float min = 1f;
+			float max = 0f;
 
-            float rRange = Mathf.Max(maxR - minR, 0.0001f);
-            float gRange = Mathf.Max(maxG - minG, 0.0001f);
-            float bRange = Mathf.Max(maxB - minB, 0.0001f);
+			foreach (var p in src)
+			{
+				Color.RGBToHSV(p, out _, out _, out float v);
+				if (v < min) min = v;
+				if (v > max) max = v;
+			}
 
-            for (int i = 0; i < src.Length; i++)
-            {
-                float r = (src[i].r - minR) / rRange;
-                float g = (src[i].g - minG) / gRange;
-                float b = (src[i].b - minB) / bRange;
+			float range = Mathf.Max(max - min, 0.0001f);
 
-                dst[i] = new Color(
-                    Mathf.Clamp01(r),
-                    Mathf.Clamp01(g),
-                    Mathf.Clamp01(b),
-                    1f
-                );
-            }
-        }
+			for (int i = 0; i < src.Length; i++)
+			{
+				Color.RGBToHSV(src[i], out float hue, out float saturation, out float value);
+				float v = (value - min) / range;
+				v = Mathf.Clamp01(v);
+				dst[i] = Color.HSVToRGB(hue, saturation, v);
+			}
+		}
 
         output.SetPixels(dst);
         output.Apply();
