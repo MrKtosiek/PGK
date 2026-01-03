@@ -14,6 +14,7 @@ public class GameScreen : BaseScreen
 	[SerializeField] GameInterface gameInterface;
 
 	[SerializeField] float endLevelDelay;
+	private bool levelEnding = false;
 
 	[SerializeField] PopupEffect incorrectPopup;
 	[SerializeField] PopupEffect correctPopup;
@@ -29,7 +30,7 @@ public class GameScreen : BaseScreen
 
 	public void EndLevel()
 	{
-		// maybe make this run only after the filters have been applied, to hide the fact that only parameters are being checked
+		if (levelEnding) { return; } // to prevent the level end being triggered twice
 		StartCoroutine(EndLevelProcedure());
 	}
 	private IEnumerator EndLevelProcedure()
@@ -40,6 +41,7 @@ public class GameScreen : BaseScreen
 
 		if (solutionCorrect)
 		{
+			levelEnding = true;
 			correctPopup.Activate();
 
 			yield return new WaitForSeconds(endLevelDelay);
@@ -47,6 +49,7 @@ public class GameScreen : BaseScreen
 			SetOpen(false);
 			levelEndScreen.SetOpen(true);
 			gameInterface.ClearLevel();
+			levelEnding = false;
 		}
 		else
 		{
