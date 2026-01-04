@@ -149,40 +149,38 @@ public class FilterProcessor
         Color[] src = input.GetPixels();
         Color[] dst = new Color[src.Length];
 
-        int width = input.width;
-        int height = input.height;
+        int w = input.width;
+        int h = input.height;
 
         int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
-        int halfSize = size / 2;
+        int half = size / 2;
 
-        for (int y = 0; y < height; y++)
-        {
-            for (int x = 0; x < width; x++)
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
             {
-                float maxValue = 0f;
+                float minValue = 1f;
 
-                for (int j = -halfSize; j <= halfSize; j++)
-                {
-                    for (int i = -halfSize; i <= halfSize; i++)
+                for (int j = -half; j <= half; j++)
+                    for (int i = -half; i <= half; i++)
                     {
                         int xi = x + i;
                         int yj = y + j;
 
-                        int maskIndex = (j + halfSize) * size + (i + halfSize);
+                        int idx = (j + half) * size + (i + half);
 
-                        if (xi >= 0 && xi < width && yj >= 0 && yj < height &&
-                            filter.structuralElement[maskIndex])
-                        {
-                            float value = src[yj * width + xi].grayscale;
-                            if (value > maxValue)
-                                maxValue = value;
-                        }
+                        if (xi < 0 || xi >= w || yj < 0 || yj >= h)
+                            continue;
+
+                        if (!filter.structuralElement[idx])
+                            continue;
+
+                        float v = src[yj * w + xi].grayscale;
+
+                        minValue = Mathf.Min(minValue, v);
                     }
-                }
 
-                dst[y * width + x] = new Color(maxValue, maxValue, maxValue, 1f);
+                dst[y * w + x] = new Color(minValue, minValue, minValue, 1f);
             }
-        }
 
         output.SetPixels(dst);
         output.Apply();
@@ -196,43 +194,37 @@ public class FilterProcessor
         Color[] src = input.GetPixels();
         Color[] dst = new Color[src.Length];
 
-        int width = input.width;
-        int height = input.height;
+        int w = input.width;
+        int h = input.height;
 
         int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
-        int halfSize = size / 2;
+        int half = size / 2;
 
-        for (int y = 0; y < height; y++)
-        {
-            for (int x = 0; x < width; x++)
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
             {
-                float minValue = 1f;
-                bool hasValidNeighbor = false;
+                float maxValue = 0f;
 
-                for (int j = -halfSize; j <= halfSize; j++)
-                {
-                    for (int i = -halfSize; i <= halfSize; i++)
+                for (int j = -half; j <= half; j++)
+                    for (int i = -half; i <= half; i++)
                     {
                         int xi = x + i;
                         int yj = y + j;
 
-                        int maskIndex = (j + halfSize) * size + (i + halfSize);
+                        int idx = (j + half) * size + (i + half);
 
-                        if (xi >= 0 && xi < width && yj >= 0 && yj < height &&
-                            filter.structuralElement[maskIndex])
-                        {
-                            float value = src[yj * width + xi].grayscale;
-                            if (value < minValue)
-                                minValue = value;
-                            hasValidNeighbor = true;
-                        }
+                        if (xi < 0 || xi >= w || yj < 0 || yj >= h)
+                            continue;
+
+                        if (!filter.structuralElement[idx])
+                            continue;
+
+                        float v = src[yj * w + xi].grayscale;
+                        maxValue = Mathf.Max(maxValue, v);
                     }
-                }
 
-                float result = hasValidNeighbor ? minValue : src[y * width + x].grayscale;
-                dst[y * width + x] = new Color(result, result, result, 1f);
+                dst[y * w + x] = new Color(maxValue, maxValue, maxValue, 1f);
             }
-        }
 
         output.SetPixels(dst);
         output.Apply();
@@ -401,8 +393,55 @@ public class FilterProcessor
         int width = input.width;
         int height = input.height;
 
-        int[] mask1D = filter.medianMask;
-        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
+        int size = (int)Mathf.Sqrt(filter.medianMask.Length);
+        int half = size / 2;
+
+        List<float> values = new();
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                values.Clear();
+
+                for (int j = -half; j <= half; j++)
+                {
+                    for (int i = -half; i <= half; i++)
+                    {
+                        int xi = x + i;
+                        int yj = y + j;
+
+                        if (xi >= 0 && xi < width && yj >= 0 && yj < height)
+                        {
+                            values.Add(src[yj * width + xi].grayscale);
+                        }
+                    }
+                }
+
+                values.Sort();
+                float m = values[values.Count / 2];
+
+                dst[y * width + x] = new Color(m, m, m, 1f);
+            }
+        }
+
+        output.SetPixels(dst);
+        output.Apply();
+        return output;
+    }
+
+
+/*    static Texture2D ApplyMedian(Texture2D input, FilterInstance filter)
+    {
+        Texture2D output = CreateOutput(input);
+
+        Color[] src = input.GetPixels();
+        Color[] dst = new Color[src.Length];
+
+        int width = input.width;
+        int height = input.height;
+
+        int size = (int)Mathf.Sqrt(filter.medianMask.Length);
         int half = size / 2;
 
         List<float> r = new();
@@ -447,7 +486,7 @@ public class FilterProcessor
         output.Apply();
         return output;
     }
-
+*/
     static Texture2D ApplyOpening(Texture2D input, FilterInstance filter)
     {
         Texture2D eroded = ApplyErosion(input, filter);
