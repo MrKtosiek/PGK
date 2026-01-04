@@ -86,7 +86,7 @@ public class FilterProcessor
     {
         Texture2D output = CreateOutput(input);
 
-        Color[] src = output.GetPixels();
+        Color[] src = input.GetPixels();
         Color[] dst = new Color[src.Length];
 
         for (int i = 0; i < src.Length; i++)
