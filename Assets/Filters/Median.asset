@@ -27,4 +27,4 @@ MonoBehaviour:
     numberPrecision: 0
     displayPrecision: 0
     minMatrixValue: 0
-    maxMatrixValue: 0
+    maxMatrixValue: 1

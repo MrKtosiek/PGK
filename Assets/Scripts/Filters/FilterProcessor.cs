@@ -42,7 +42,6 @@ public class FilterProcessor
             case FilterId.Closing:
                 return ApplyClosing(input, filter);
             case FilterId.HistogramEqualization:
-                //return ApplyHistogramEqualization(input);
                 return ApplyHistogramEqualization(input, imageType);
             case FilterId.HistogramStretching:
                 return ApplyHistogramStretching(input, imageType);
@@ -242,7 +241,7 @@ public class FilterProcessor
         int height = input.height;
 
         int[] mask1D = filter.convolutionMask;
-        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
+        int size = (int)Mathf.Sqrt(filter.convolutionMask.Length);
         int halfSize = size / 2;
 
         for (int y = 0; y < height; y++)
@@ -429,7 +428,6 @@ public class FilterProcessor
         output.Apply();
         return output;
     }
-
 
 /*    static Texture2D ApplyMedian(Texture2D input, FilterInstance filter)
     {
