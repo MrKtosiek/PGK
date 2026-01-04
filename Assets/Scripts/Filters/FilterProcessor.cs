@@ -16,7 +16,6 @@ public class FilterProcessor
 
         return currentTexture;
     }
-
     public static Texture2D ApplyFilter(Texture2D input, FilterInstance filter, ImageTypeId imageType)
     {
         switch (filter.id)
@@ -662,5 +661,4 @@ public class FilterProcessor
         output.Apply();
         return output;
     }
-
 }
