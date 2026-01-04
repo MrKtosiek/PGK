@@ -16,7 +16,6 @@ public class FilterProcessor
 
         return currentTexture;
     }
-
     public static Texture2D ApplyFilter(Texture2D input, FilterInstance filter, ImageTypeId imageType)
     {
         switch (filter.id)
@@ -42,7 +41,6 @@ public class FilterProcessor
             case FilterId.Closing:
                 return ApplyClosing(input, filter);
             case FilterId.HistogramEqualization:
-                //return ApplyHistogramEqualization(input);
                 return ApplyHistogramEqualization(input, imageType);
             case FilterId.HistogramStretching:
                 return ApplyHistogramStretching(input, imageType);
@@ -87,7 +85,7 @@ public class FilterProcessor
     {
         Texture2D output = CreateOutput(input);
 
-        Color[] src = output.GetPixels();
+        Color[] src = input.GetPixels();
         Color[] dst = new Color[src.Length];
 
         for (int i = 0; i < src.Length; i++)
@@ -149,40 +147,38 @@ public class FilterProcessor
         Color[] src = input.GetPixels();
         Color[] dst = new Color[src.Length];
 
-        int width = input.width;
-        int height = input.height;
+        int w = input.width;
+        int h = input.height;
 
         int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
-        int halfSize = size / 2;
+        int half = size / 2;
 
-        for (int y = 0; y < height; y++)
-        {
-            for (int x = 0; x < width; x++)
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
             {
-                float maxValue = 0f;
+                float minValue = 1f;
 
-                for (int j = -halfSize; j <= halfSize; j++)
-                {
-                    for (int i = -halfSize; i <= halfSize; i++)
+                for (int j = -half; j <= half; j++)
+                    for (int i = -half; i <= half; i++)
                     {
                         int xi = x + i;
                         int yj = y + j;
 
-                        int maskIndex = (j + halfSize) * size + (i + halfSize);
+                        int idx = (j + half) * size + (i + half);
 
-                        if (xi >= 0 && xi < width && yj >= 0 && yj < height &&
-                            filter.structuralElement[maskIndex])
-                        {
-                            float value = src[yj * width + xi].grayscale;
-                            if (value > maxValue)
-                                maxValue = value;
-                        }
+                        if (xi < 0 || xi >= w || yj < 0 || yj >= h)
+                            continue;
+
+                        if (!filter.structuralElement[idx])
+                            continue;
+
+                        float v = src[yj * w + xi].grayscale;
+
+                        minValue = Mathf.Min(minValue, v);
                     }
-                }
 
-                dst[y * width + x] = new Color(maxValue, maxValue, maxValue, 1f);
+                dst[y * w + x] = new Color(minValue, minValue, minValue, 1f);
             }
-        }
 
         output.SetPixels(dst);
         output.Apply();
@@ -196,43 +192,37 @@ public class FilterProcessor
         Color[] src = input.GetPixels();
         Color[] dst = new Color[src.Length];
 
-        int width = input.width;
-        int height = input.height;
+        int w = input.width;
+        int h = input.height;
 
         int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
-        int halfSize = size / 2;
+        int half = size / 2;
 
-        for (int y = 0; y < height; y++)
-        {
-            for (int x = 0; x < width; x++)
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
             {
-                float minValue = 1f;
-                bool hasValidNeighbor = false;
+                float maxValue = 0f;
 
-                for (int j = -halfSize; j <= halfSize; j++)
-                {
-                    for (int i = -halfSize; i <= halfSize; i++)
+                for (int j = -half; j <= half; j++)
+                    for (int i = -half; i <= half; i++)
                     {
                         int xi = x + i;
                         int yj = y + j;
 
-                        int maskIndex = (j + halfSize) * size + (i + halfSize);
+                        int idx = (j + half) * size + (i + half);
 
-                        if (xi >= 0 && xi < width && yj >= 0 && yj < height &&
-                            filter.structuralElement[maskIndex])
-                        {
-                            float value = src[yj * width + xi].grayscale;
-                            if (value < minValue)
-                                minValue = value;
-                            hasValidNeighbor = true;
-                        }
+                        if (xi < 0 || xi >= w || yj < 0 || yj >= h)
+                            continue;
+
+                        if (!filter.structuralElement[idx])
+                            continue;
+
+                        float v = src[yj * w + xi].grayscale;
+                        maxValue = Mathf.Max(maxValue, v);
                     }
-                }
 
-                float result = hasValidNeighbor ? minValue : src[y * width + x].grayscale;
-                dst[y * width + x] = new Color(result, result, result, 1f);
+                dst[y * w + x] = new Color(maxValue, maxValue, maxValue, 1f);
             }
-        }
 
         output.SetPixels(dst);
         output.Apply();
@@ -250,7 +240,7 @@ public class FilterProcessor
         int height = input.height;
 
         int[] mask1D = filter.convolutionMask;
-        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
+        int size = (int)Mathf.Sqrt(filter.convolutionMask.Length);
         int halfSize = size / 2;
 
         for (int y = 0; y < height; y++)
@@ -322,69 +312,112 @@ public class FilterProcessor
         Texture2D output = CreateOutput(input);
         Texture2D binary = ApplyBinarization(input, 128);
 
-        Color[] src = binary.GetPixels();
-        Color[] dst = new Color[src.Length];
-
         int width = binary.width;
         int height = binary.height;
+
+        Color[] src = binary.GetPixels();
+        bool[] img = new bool[src.Length];
+
+        for (int i = 0; i < src.Length; i++)
+            img[i] = src[i].r < 0.5f;
 
         bool changed = true;
 
         while (changed)
         {
             changed = false;
-            Color[] next = new Color[dst.Length];
+            List<int> toRemove = new List<int>();
 
             for (int y = 1; y < height - 1; y++)
             {
                 for (int x = 1; x < width - 1; x++)
                 {
-                    int index = y * width + x;
+                    int idx = y * width + x;
+                    if (!img[idx]) continue;
 
-                    if (dst[index].r > 0.5f) continue;
+                    bool[] neighbors = new bool[8];
+                    neighbors[0] = img[(y - 1) * width + x];     // P2
+                    neighbors[1] = img[(y - 1) * width + (x + 1)]; // P3
+                    neighbors[2] = img[y * width + (x + 1)];       // P4
+                    neighbors[3] = img[(y + 1) * width + (x + 1)]; // P5
+                    neighbors[4] = img[(y + 1) * width + x];       // P6
+                    neighbors[5] = img[(y + 1) * width + (x - 1)]; // P7
+                    neighbors[6] = img[y * width + (x - 1)];       // P8
+                    neighbors[7] = img[(y - 1) * width + (x - 1)]; // P9
 
-                    float[] neighbors = new float[8];
-                    neighbors[0] = dst[(y - 1) * width + x].r;          // P2
-                    neighbors[1] = dst[(y - 1) * width + (x + 1)].r;    // P3
-                    neighbors[2] = dst[y * width + (x + 1)].r;          // P4
-                    neighbors[3] = dst[(y + 1) * width + (x + 1)].r;    // P5
-                    neighbors[4] = dst[(y + 1) * width + x].r;          // P6
-                    neighbors[5] = dst[(y + 1) * width + (x - 1)].r;    // P7
-                    neighbors[6] = dst[y * width + (x - 1)].r;          // P8
-                    neighbors[7] = dst[(y - 1) * width + (x - 1)].r;    // P9
+                    int blackNeighbors = 0;
+                    for (int i = 0; i < 8; i++) if (neighbors[i]) blackNeighbors++;
+                    if (blackNeighbors < 2 || blackNeighbors > 6) continue;
 
                     int transitions = 0;
                     for (int i = 0; i < 8; i++)
                     {
-                        int nextIdx = (i + 1) % 8;
-                        if (neighbors[i] > 0.5f && neighbors[nextIdx] < 0.5f)
+                        if (!neighbors[i] && neighbors[(i + 1) % 8])
                             transitions++;
                     }
+                    if (transitions != 1) continue;
 
-                    int blackNeighbors = 0;
-                    foreach (float n in neighbors)
-                        if (n < 0.5f) blackNeighbors++;
+                    if (neighbors[0] && neighbors[2] && neighbors[4]) continue;
+                    if (neighbors[2] && neighbors[4] && neighbors[6]) continue;
 
-                    if (blackNeighbors >= 2 && blackNeighbors <= 6 &&
-                        transitions == 1)
-                    {
-                        float p2 = neighbors[0];
-                        float p4 = neighbors[2];
-                        float p6 = neighbors[4];
-                        float p8 = neighbors[6];
-
-                        if ((p2 > 0.5f || p4 > 0.5f || p6 > 0.5f) &&
-                            (p4 > 0.5f || p6 > 0.5f || p8 > 0.5f))
-                        {
-                            next[index] = Color.white;
-                            changed = true;
-                        }
-                    }
+                    toRemove.Add(idx);
                 }
             }
 
-            dst = next;
+            if (toRemove.Count > 0)
+            {
+                foreach (int idx in toRemove) img[idx] = false;
+                changed = true;
+            }
+
+            toRemove.Clear();
+
+            for (int y = 1; y < height - 1; y++)
+            {
+                for (int x = 1; x < width - 1; x++)
+                {
+                    int idx = y * width + x;
+                    if (!img[idx]) continue;
+
+                    bool[] neighbors = new bool[8];
+                    neighbors[0] = img[(y - 1) * width + x];     // P2
+                    neighbors[1] = img[(y - 1) * width + (x + 1)]; // P3
+                    neighbors[2] = img[y * width + (x + 1)];       // P4
+                    neighbors[3] = img[(y + 1) * width + (x + 1)]; // P5
+                    neighbors[4] = img[(y + 1) * width + x];       // P6
+                    neighbors[5] = img[(y + 1) * width + (x - 1)]; // P7
+                    neighbors[6] = img[y * width + (x - 1)];       // P8
+                    neighbors[7] = img[(y - 1) * width + (x - 1)]; // P9
+
+                    int blackNeighbors = 0;
+                    for (int i = 0; i < 8; i++) if (neighbors[i]) blackNeighbors++;
+                    if (blackNeighbors < 2 || blackNeighbors > 6) continue;
+
+                    int transitions = 0;
+                    for (int i = 0; i < 8; i++)
+                    {
+                        if (!neighbors[i] && neighbors[(i + 1) % 8])
+                            transitions++;
+                    }
+                    if (transitions != 1) continue;
+
+                    if (neighbors[0] && neighbors[2] && neighbors[6]) continue;
+                    if (neighbors[0] && neighbors[4] && neighbors[6]) continue;
+
+                    toRemove.Add(idx);
+                }
+            }
+
+            if (toRemove.Count > 0)
+            {
+                foreach (int idx in toRemove) img[idx] = false;
+                changed = true;
+            }
         }
+
+        Color[] dst = new Color[src.Length];
+        for (int i = 0; i < dst.Length; i++)
+            dst[i] = img[i] ? Color.black : Color.white;
 
         output.SetPixels(dst);
         output.Apply();
@@ -401,21 +434,16 @@ public class FilterProcessor
         int width = input.width;
         int height = input.height;
 
-        int[] mask1D = filter.medianMask;
-        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
+        int size = (int)Mathf.Sqrt(filter.medianMask.Length);
         int half = size / 2;
 
-        List<float> r = new();
-        List<float> g = new();
-        List<float> b = new();
+        List<float> values = new();
 
         for (int y = 0; y < height; y++)
         {
             for (int x = 0; x < width; x++)
             {
-                r.Clear();
-                g.Clear();
-                b.Clear();
+                values.Clear();
 
                 for (int j = -half; j <= half; j++)
                 {
@@ -426,20 +454,15 @@ public class FilterProcessor
 
                         if (xi >= 0 && xi < width && yj >= 0 && yj < height)
                         {
-                            Color p = src[yj * width + xi];
-                            r.Add(p.r);
-                            g.Add(p.g);
-                            b.Add(p.b);
+                            values.Add(src[yj * width + xi].grayscale);
                         }
                     }
                 }
 
-                r.Sort();
-                g.Sort();
-                b.Sort();
+                values.Sort();
+                float m = values[values.Count / 2];
 
-                int mid = r.Count / 2;
-                dst[y * width + x] = new Color(r[mid], g[mid], b[mid], 1f);
+                dst[y * width + x] = new Color(m, m, m, 1f);
             }
         }
 
@@ -447,7 +470,6 @@ public class FilterProcessor
         output.Apply();
         return output;
     }
-
     static Texture2D ApplyOpening(Texture2D input, FilterInstance filter)
     {
         Texture2D eroded = ApplyErosion(input, filter);
@@ -639,5 +661,4 @@ public class FilterProcessor
         output.Apply();
         return output;
     }
-
 }

@@ -19,7 +19,7 @@ public class FilterInstance
 	public bool[] structuralElement;
 
     // Median
-    public int[] medianMask;
+    public bool[] medianMask;
 
 
     public bool IsEqual(FilterInstance other)

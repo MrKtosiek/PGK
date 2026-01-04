@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Level 4
   m_EditorClassIdentifier: 
   levelName: Poziom 4
-  inputTexture: {fileID: 2800000, guid: e1cbfbacffc686e48ae251f39abad347, type: 3}
-  imageType: 0
-  availableFilters: 04000000
+  inputTexture: {fileID: 2800000, guid: cb7acff727818cd4c85ebbc95a0460ac, type: 3}
+  imageType: 1
+  availableFilters: 040000000600000005000000
   requiredFilters:
   - id: 4
     threshold: 0
     aFactor: 0
     bFactor: 0
-    convolutionMask: 01000000010000000100000001000000f8ffffff01000000010000000100000001000000
+    convolutionMask: 010000000200000001000000000000000000000000000000fffffffffeffffffffffffff
     structuralElement: 
     medianMask: 

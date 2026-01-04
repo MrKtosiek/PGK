@@ -149,8 +149,12 @@ public class FilterDisplay : MonoBehaviour
 				{
 					filter.structuralElement = value;
 				}
+				else if (parameter.id == FilterParameterId.MedianMask)
+                {
+                    filter.medianMask = value;
+                }
 
-				onChange?.Invoke();
+                onChange?.Invoke();
 			};
 		return boolMatrixSetting;
 	}
