@@ -154,37 +154,89 @@ public class FilterProcessor
         int half = size / 2;
 
         for (int y = 0; y < h; y++)
+        {
             for (int x = 0; x < w; x++)
             {
                 float minValue = 1f;
 
                 for (int j = -half; j <= half; j++)
+                {
                     for (int i = -half; i <= half; i++)
                     {
                         int xi = x + i;
                         int yj = y + j;
 
-                        int idx = (j + half) * size + (i + half);
-
                         if (xi < 0 || xi >= w || yj < 0 || yj >= h)
                             continue;
+
+                        int idx = (j + half) * size + (half - i);
 
                         if (!filter.structuralElement[idx])
                             continue;
 
                         float v = src[yj * w + xi].grayscale;
-
                         minValue = Mathf.Min(minValue, v);
                     }
+                }
 
                 dst[y * w + x] = new Color(minValue, minValue, minValue, 1f);
             }
+        }
 
         output.SetPixels(dst);
         output.Apply();
         return output;
     }
 
+    static Texture2D ApplyErosion(Texture2D input, FilterInstance filter)
+    {
+        Texture2D output = CreateOutput(input);
+
+        Color[] src = input.GetPixels();
+        Color[] dst = new Color[src.Length];
+
+        int w = input.width;
+        int h = input.height;
+
+        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
+        int half = size / 2;
+
+        for (int y = 0; y < h; y++)
+        {
+            for (int x = 0; x < w; x++)
+            {
+                float maxValue = 0f;
+
+                for (int j = -half; j <= half; j++)
+                {
+                    for (int i = -half; i <= half; i++)
+                    {
+                        int xi = x + i;
+                        int yj = y + j;
+
+                        if (xi < 0 || xi >= w || yj < 0 || yj >= h)
+                            continue;
+
+                        int idx = (half - j) * size + (i + half);
+
+                        if (!filter.structuralElement[idx])
+                            continue;
+
+                        float v = src[yj * w + xi].grayscale;
+                        maxValue = Mathf.Max(maxValue, v);
+                    }
+                }
+
+                dst[y * w + x] = new Color(maxValue, maxValue, maxValue, 1f);
+            }
+        }
+
+        output.SetPixels(dst);
+        output.Apply();
+        return output;
+    }
+
+/*
     static Texture2D ApplyErosion(Texture2D input, FilterInstance filter)
     {
         Texture2D output = CreateOutput(input);
@@ -228,7 +280,7 @@ public class FilterProcessor
         output.Apply();
         return output;
     }
-
+*/
     static Texture2D ApplyConvolution(Texture2D input, FilterInstance filter, ImageTypeId type)
     {
         Texture2D output = CreateOutput(input);
