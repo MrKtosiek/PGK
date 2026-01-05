@@ -10,12 +10,22 @@ public class LevelEndScreen : BaseScreen
 
 	[SerializeField] LevelManager levelManager;
 
+	[SerializeField] ParticleSystem[] particles;
+
 	public override void SetOpen(bool isOpen)
 	{
 		base.SetOpen(isOpen);
 
 		// Hide the next level button for the last level
 		nextLevelButton.gameObject.SetActive(levelManager.CurrentLevel < levelManager.Levels.Length - 1);
+
+		if (isOpen)
+		{
+			foreach (var particle in particles)
+			{
+				particle.Play();
+			}
+		}
 	}
 
 	public void Exit()
