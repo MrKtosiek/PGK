@@ -31,10 +31,3 @@ MonoBehaviour:
     convolutionMask: 
     structuralElement: 
     medianMask: 
-  - id: 3
-    threshold: 0
-    aFactor: 0
-    bFactor: 0
-    convolutionMask: 
-    structuralElement: 010101010101010101
-    medianMask: 

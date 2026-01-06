@@ -15,7 +15,7 @@ MonoBehaviour:
   levelName: Widocznie niewidoczny
   inputTexture: {fileID: 2800000, guid: 99e55ba5130f21e4e9064f4abcff403a, type: 3}
   imageType: 0
-  availableFilters: 060000000100000000000000040000000a0000000b000000
+  availableFilters: 0600000000000000040000000a0000000b000000
   requiredFilters:
   - id: 11
     threshold: 0
