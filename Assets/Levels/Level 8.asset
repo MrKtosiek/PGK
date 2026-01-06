@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 514a6faf20f02ed429909152025be5ec, type: 3}
   m_Name: Level 8
   m_EditorClassIdentifier: 
-  levelName: Poziom 5
-  inputTexture: {fileID: 2800000, guid: db3834ae1581e5b4d85b8511d3539dcf, type: 3}
-  imageType: 1
-  availableFilters: 000000000100000003000000050000000600000007000000
+  levelName: Przyprawiona kaczka
+  inputTexture: {fileID: 2800000, guid: 937cb5157879f94458989a32d8d711e9, type: 3}
+  imageType: 0
+  availableFilters: 0000000001000000030000000200000005000000060000000700000004000000
   requiredFilters:
   - id: 7
     threshold: 0
@@ -24,3 +24,17 @@ MonoBehaviour:
     convolutionMask: 
     structuralElement: 
     medianMask: 010101010101010101
+  - id: 4
+    threshold: 0
+    aFactor: 0
+    bFactor: 0
+    convolutionMask: 01000000010000000100000001000000f8ffffff01000000010000000100000001000000
+    structuralElement: 
+    medianMask: 
+  - id: 6
+    threshold: 0
+    aFactor: 0
+    bFactor: 0
+    convolutionMask: 
+    structuralElement: 
+    medianMask: 

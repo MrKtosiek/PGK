@@ -12,13 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 514a6faf20f02ed429909152025be5ec, type: 3}
   m_Name: Level 2
   m_EditorClassIdentifier: 
-  levelName: Poziom 2
-  inputTexture: {fileID: 2800000, guid: 1a1844618a8778e4a9923f10f70c6b29, type: 3}
-  availableFilters: 00000000010000000300000004000000
+  levelName: "Odwr\xF3t"
+  inputTexture: {fileID: 2800000, guid: af6ce0e82610c0a458a10f8248841f4d, type: 3}
+  imageType: 0
+  availableFilters: 000000000100000003000000040000000600000007000000
   requiredFilters:
+  - id: 6
+    threshold: 0
+    aFactor: 0
+    bFactor: 0
+    convolutionMask: 
+    structuralElement: 
+    medianMask: 
   - id: 0
     threshold: 0
     aFactor: 2
-    bFactor: -1
+    bFactor: 0
     convolutionMask: 
     structuralElement: 
+    medianMask: 

@@ -73,11 +73,11 @@ public class FilterInstance
                     return false;
                 break;
             case FilterId.HistogramEqualization:
-                // Do not need anything to compare
-                return false;
+				// Do not need anything to compare
+				break;
             case FilterId.HistogramStretching:
-                // Do not need anything to compare
-                return false;
+				// Do not need anything to compare
+				break;
         }
 
 		return true;

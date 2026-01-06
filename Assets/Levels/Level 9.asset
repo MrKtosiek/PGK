@@ -12,15 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 514a6faf20f02ed429909152025be5ec, type: 3}
   m_Name: Level 9
   m_EditorClassIdentifier: 
-  levelName: Poziom 5
-  inputTexture: {fileID: 2800000, guid: db3834ae1581e5b4d85b8511d3539dcf, type: 3}
-  imageType: 1
-  availableFilters: 000000000100000003000000050000000600000007000000
+  levelName: Danse Macabre
+  inputTexture: {fileID: 2800000, guid: 4ce768f105267c64abe75a588c18c265, type: 3}
+  imageType: 2
+  availableFilters: 000000000100000003000000020000000800000009000000050000000600000007000000
   requiredFilters:
-  - id: 7
+  - id: 1
+    threshold: 204
+    aFactor: 0
+    bFactor: 0
+    convolutionMask: 
+    structuralElement: 
+    medianMask: 
+  - id: 2
+    threshold: 0
+    aFactor: 0
+    bFactor: 0
+    convolutionMask: 
+    structuralElement: 010101010101010101
+    medianMask: 
+  - id: 5
     threshold: 0
     aFactor: 0
     bFactor: 0
     convolutionMask: 
     structuralElement: 
-    medianMask: 010101010101010101
+    medianMask: 
