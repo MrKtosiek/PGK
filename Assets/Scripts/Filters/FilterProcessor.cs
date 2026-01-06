@@ -475,7 +475,6 @@ public class FilterProcessor
         output.Apply();
         return output;
     }
-
     static Texture2D ApplyMedian(Texture2D input, FilterInstance filter)
     {
         Texture2D output = CreateOutput(input);
@@ -483,17 +482,18 @@ public class FilterProcessor
         Color[] src = input.GetPixels();
         Color[] dst = new Color[src.Length];
 
-        int width = input.width;
-        int height = input.height;
+        int w = input.width;
+        int h = input.height;
 
-        int size = (int)Mathf.Sqrt(filter.medianMask.Length);
+        bool[] mask = filter.medianMask;
+        int size = (int)Mathf.Sqrt(mask.Length);
         int half = size / 2;
 
         List<float> values = new();
 
-        for (int y = 0; y < height; y++)
+        for (int y = 0; y < h; y++)
         {
-            for (int x = 0; x < width; x++)
+            for (int x = 0; x < w; x++)
             {
                 values.Clear();
 
@@ -504,17 +504,29 @@ public class FilterProcessor
                         int xi = x + i;
                         int yj = y + j;
 
-                        if (xi >= 0 && xi < width && yj >= 0 && yj < height)
-                        {
-                            values.Add(src[yj * width + xi].grayscale);
-                        }
+                        if (xi < 0 || xi >= w || yj < 0 || yj >= h)
+                            continue;
+
+                        int maskIdx = (j + half) * size + (i + half);
+
+                        if (!mask[maskIdx])
+                            continue;
+
+                        values.Add(src[yj * w + xi].grayscale);
                     }
                 }
 
-                values.Sort();
-                float m = values[values.Count / 2];
+                // maska pusta
+                if (values.Count == 0)
+                {
+                    float g = src[y * w + x].grayscale;
+                    dst[y * w + x] = new Color(g, g, g, 1f);
+                    continue;
+                }
 
-                dst[y * width + x] = new Color(m, m, m, 1f);
+                values.Sort();
+                float median = values[values.Count / 2];
+                dst[y * w + x] = new Color(median, median, median, 1f);
             }
         }
 
@@ -522,6 +534,7 @@ public class FilterProcessor
         output.Apply();
         return output;
     }
+
     static Texture2D ApplyOpening(Texture2D input, FilterInstance filter)
     {
         Texture2D eroded = ApplyErosion(input, filter);
