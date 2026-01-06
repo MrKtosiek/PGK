@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 514a6faf20f02ed429909152025be5ec, type: 3}
   m_Name: Level 1
   m_EditorClassIdentifier: 
-  levelName: Poziom 1 - Details
+  levelName: Detale
   inputTexture: {fileID: 2800000, guid: 47333460e81e63f4a8dc2c485738323e, type: 3}
   imageType: 0
   availableFilters: 000000000100000003000000020000000a0000000b0000000400000007000000

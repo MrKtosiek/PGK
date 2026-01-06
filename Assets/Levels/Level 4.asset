@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 514a6faf20f02ed429909152025be5ec, type: 3}
   m_Name: Level 4
   m_EditorClassIdentifier: 
-  levelName: Poziom 4 - repairs
+  levelName: Naprawy
   inputTexture: {fileID: 2800000, guid: ccb6399908e0ba24ebb50d79db5e034c, type: 3}
   imageType: 0
   availableFilters: 0000000001000000020000000300000004000000060000000700000008000000090000000a0000000b00000005000000

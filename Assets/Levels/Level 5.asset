@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 514a6faf20f02ed429909152025be5ec, type: 3}
   m_Name: Level 5
   m_EditorClassIdentifier: 
-  levelName: Poziom 5 - Skeleton
+  levelName: Abstrakcja
   inputTexture: {fileID: 2800000, guid: 9fc66caf1e910d84288ca853cbe3abc0, type: 3}
   imageType: 2
   availableFilters: 0100000002000000030000000500000008000000

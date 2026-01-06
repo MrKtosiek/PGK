@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 514a6faf20f02ed429909152025be5ec, type: 3}
   m_Name: Level 6
   m_EditorClassIdentifier: 
-  levelName: Poziom 6 - Sobel
+  levelName: Sobel
   inputTexture: {fileID: 2800000, guid: 77f1b6d1c38b91542af451ba394d81ad, type: 3}
   imageType: 2
   availableFilters: 000000000100000002000000030000000400000005000000
