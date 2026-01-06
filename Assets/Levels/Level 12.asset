@@ -15,7 +15,7 @@ MonoBehaviour:
   levelName: Trudne literki
   inputTexture: {fileID: 2800000, guid: 20de3301a37669b47bd61a954f806deb, type: 3}
   imageType: 0
-  availableFilters: 000000000100000003000000050000000600000007000000080000000900000002000000
+  availableFilters: 00000000010000000500000006000000070000000800000009000000
   requiredFilters:
   - id: 1
     threshold: 204
