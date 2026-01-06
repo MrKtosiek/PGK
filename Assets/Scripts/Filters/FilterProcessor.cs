@@ -236,51 +236,6 @@ public class FilterProcessor
         return output;
     }
 
-/*
-    static Texture2D ApplyErosion(Texture2D input, FilterInstance filter)
-    {
-        Texture2D output = CreateOutput(input);
-
-        Color[] src = input.GetPixels();
-        Color[] dst = new Color[src.Length];
-
-        int w = input.width;
-        int h = input.height;
-
-        int size = (int)Mathf.Sqrt(filter.structuralElement.Length);
-        int half = size / 2;
-
-        for (int y = 0; y < h; y++)
-            for (int x = 0; x < w; x++)
-            {
-                float maxValue = 0f;
-
-                for (int j = -half; j <= half; j++)
-                    for (int i = -half; i <= half; i++)
-                    {
-                        int xi = x + i;
-                        int yj = y + j;
-
-                        int idx = (j + half) * size + (i + half);
-
-                        if (xi < 0 || xi >= w || yj < 0 || yj >= h)
-                            continue;
-
-                        if (!filter.structuralElement[idx])
-                            continue;
-
-                        float v = src[yj * w + xi].grayscale;
-                        maxValue = Mathf.Max(maxValue, v);
-                    }
-
-                dst[y * w + x] = new Color(maxValue, maxValue, maxValue, 1f);
-            }
-
-        output.SetPixels(dst);
-        output.Apply();
-        return output;
-    }
-*/
     static Texture2D ApplyConvolution(Texture2D input, FilterInstance filter, ImageTypeId type)
     {
         Texture2D output = CreateOutput(input);
@@ -294,6 +249,7 @@ public class FilterProcessor
         int[] mask1D = filter.convolutionMask;
         int size = (int)Mathf.Sqrt(filter.convolutionMask.Length);
         int halfSize = size / 2;
+
 
         for (int y = 0; y < height; y++)
         {
@@ -313,7 +269,7 @@ public class FilterProcessor
 
                         if (xi >= 0 && xi < width && yj >= 0 && yj < height)
                         {
-                            int maskIndex = (j + halfSize) * size + (i + halfSize);
+                            int maskIndex = (j + halfSize) * size + (halfSize - i);
                             int weight = mask1D[maskIndex];
 
                             Color p = src[yj * width + xi];
@@ -330,7 +286,7 @@ public class FilterProcessor
                                 sumB += p.b * weight;
                             }
 
-                            weightSum += Mathf.Abs(weight);
+                            weightSum += weight;
                         }
                     }
                 }
@@ -475,6 +431,7 @@ public class FilterProcessor
         output.Apply();
         return output;
     }
+
     static Texture2D ApplyMedian(Texture2D input, FilterInstance filter)
     {
         Texture2D output = CreateOutput(input);
@@ -549,47 +506,6 @@ public class FilterProcessor
         Texture2D closed = ApplyErosion(dilated, filter);
         Object.Destroy(dilated);
         return closed;
-    }
-
-    static Texture2D ApplyHistogramEqualization(Texture2D input) //greyscale
-    {
-        int width = input.width;
-        int height = input.height;
-
-        Texture2D output = CreateOutput(input);
-
-        Color[] src = input.GetPixels();
-        Color[] dst = new Color[src.Length];
-
-        int[] histogram = new int[256];
-
-        for (int i = 0; i < src.Length; i++)
-        {
-            int value = Mathf.RoundToInt(src[i].r * 255f);
-            histogram[value]++;
-        }
-
-        int[] cdf = new int[256];
-        cdf[0] = histogram[0];
-        for (int i = 1; i < 256; i++)
-            cdf[i] = cdf[i - 1] + histogram[i];
-
-        int pixelCount = width * height;
-
-        float[] lut = new float[256];
-        for (int i = 0; i < 256; i++)
-            lut[i] = (cdf[i] * 255f) / pixelCount / 255f;
-
-        for (int i = 0; i < src.Length; i++)
-        {
-            int oldVal = Mathf.RoundToInt(src[i].r * 255f);
-            float newVal = Mathf.Clamp01(lut[oldVal]);
-            dst[i] = new Color(newVal, newVal, newVal, 1f);
-        }
-
-        output.SetPixels(dst);
-        output.Apply();
-        return output;
     }
 
     static Texture2D ApplyHistogramEqualization(Texture2D input, ImageTypeId type)
