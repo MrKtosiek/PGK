@@ -12,15 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 514a6faf20f02ed429909152025be5ec, type: 3}
   m_Name: Level 5
   m_EditorClassIdentifier: 
-  levelName: Poziom 5
-  inputTexture: {fileID: 2800000, guid: db3834ae1581e5b4d85b8511d3539dcf, type: 3}
-  imageType: 1
-  availableFilters: 000000000100000003000000050000000600000007000000
+  levelName: Poziom 5 - Skeleton
+  inputTexture: {fileID: 2800000, guid: 9fc66caf1e910d84288ca853cbe3abc0, type: 3}
+  imageType: 2
+  availableFilters: 0100000002000000030000000500000008000000
   requiredFilters:
-  - id: 7
+  - id: 5
     threshold: 0
     aFactor: 0
     bFactor: 0
     convolutionMask: 
     structuralElement: 
-    medianMask: 010101010101010101
+    medianMask: 
+  - id: 2
+    threshold: 0
+    aFactor: 0
+    bFactor: 0
+    convolutionMask: 
+    structuralElement: 000100000100000100
+    medianMask: 
